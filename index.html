@@ -4,19 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rahaman — I build working AI products in days</title>
-<meta name="description" content="Solo build studio. AI agents, integrations and rescue of vibe-coded apps. Fixed price, fixed date, working demo. 14 shipped builds across AI, crypto and systems.">
+<meta name="description" content="Solo build studio. AI agents, integrations and rescue of vibe-coded apps. Fixed price, fixed date, working demo. 14 shipped builds; every claim on this page is verified live against chain and GitHub.">
 <link rel="canonical" href="https://rahaman786mys.github.io/studio/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rahaman — I build working AI products in days">
-<meta property="og:description" content="AI agents, integrations, and rescue for vibe-coded apps. Fixed price, fixed date, working demo.">
+<meta property="og:description" content="AI agents, integrations, and rescue for vibe-coded apps. Live-proof portfolio, playable sealed-bid demo, 60-second brief builder.">
 <meta property="og:url" content="https://rahaman786mys.github.io/studio/">
 <meta property="og:image" content="https://rahaman786mys.github.io/studio/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F2F5F8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/json" href="agent.json" title="Agent card">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Rahaman — AI build studio",
+  "url": "https://rahaman786mys.github.io/studio/",
+  "email": "rhmnac@gmail.com",
+  "description": "Solo builder. AI agents, integrations and rescue for vibe-coded apps. Fixed price, fixed date, working demo.",
+  "areaServed": "Worldwide",
+  "makesOffer": [
+    {"@type": "Offer", "name": "AI Code Audit", "priceCurrency": "USD", "price": "150", "description": "Written report ranked by severity with file and line references, walkthrough video, 30-minute call."},
+    {"@type": "Offer", "name": "AI Code Fix Sprint", "priceCurrency": "USD", "price": "400", "description": "Critical and High findings fixed, regression tests added, green CI."},
+    {"@type": "Offer", "name": "Full Rescue", "priceCurrency": "USD", "price": "800", "description": "Stabilised codebase, tests, README, deploy notes, one revision round."},
+    {"@type": "Offer", "name": "AI Build or Agent", "priceCurrency": "USD", "price": "250", "description": "AI feature, agent, tool calling, RAG or automation. Tests, README, demo video."},
+    {"@type": "Offer", "name": "Launch Pack", "priceCurrency": "USD", "price": "120", "description": "60-second 1080p demo video, clean README, optional one-page site."}
+  ]
+}
+</script>
 <style>
   :root{
     --paper:#F2F5F8;
@@ -39,7 +58,7 @@
     --pad:clamp(20px, 4vw, 40px);
   }
   *,*::before,*::after{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none !important;transition:none !important}
@@ -84,33 +103,33 @@
   .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
   .brand strong{font-family:var(--font-display);font-weight:800;font-size:1.25rem;letter-spacing:-0.02em}
   .brand span{font-family:var(--font-mono);font-size:.78rem;color:var(--ink-2)}
-  .nav{display:flex;gap:22px;align-items:center;font-size:.95rem;font-weight:500}
+  .nav{display:flex;gap:20px;align-items:center;font-size:.95rem;font-weight:500}
   .nav a{text-decoration:none;color:var(--ink)}
   .nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--blue)}
   .nav .nav-cta{background:var(--ink);color:#fff;padding:8px 14px;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--blue);font-weight:600}
   .nav .nav-cta:hover{text-decoration:none;transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--blue);color:#fff}
-  @media (max-width:720px){
+  @media (max-width:860px){
     .nav a:not(.nav-cta){display:none}
     .top-in{min-height:56px}
   }
 
   /* Hero */
-  .hero{padding:clamp(48px, 7vw, 96px) 0 clamp(40px, 5vw, 64px)}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(32px,5vw,64px);align-items:center}
+  .hero{padding:clamp(44px, 6vw, 88px) 0 clamp(36px, 5vw, 60px)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,4.5vw,56px);align-items:center}
   h1{
     font-family:var(--font-display);
     font-weight:800;
-    font-size:clamp(2.55rem, 6.2vw, 4.9rem);
+    font-size:clamp(2.5rem, 5.8vw, 4.7rem);
     line-height:0.98;
     letter-spacing:-0.035em;
-    margin:0 0 24px;
+    margin:0 0 22px;
     text-wrap:balance;
   }
-  .hero-lede{font-size:clamp(1.06rem, 1.6vw, 1.22rem);color:var(--ink-2);max-width:46ch;margin:0 0 30px}
+  .hero-lede{font-size:clamp(1.04rem, 1.5vw, 1.2rem);color:var(--ink-2);max-width:46ch;margin:0 0 28px}
   .hero-lede strong{color:var(--ink);font-weight:600}
   .actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
   .btn{
-    display:inline-flex;align-items:center;gap:10px;
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
     font-family:var(--font-body);font-weight:600;font-size:1rem;
     padding:13px 20px;text-decoration:none;border:1.5px solid var(--ink);
     color:var(--ink);background:var(--white);cursor:pointer;
@@ -120,34 +139,40 @@
   .btn:active{transform:translate(1px,1px);box-shadow:3px 3px 0 var(--ink)}
   .btn-primary{background:var(--blue);color:#fff;border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
   .btn-primary:hover{color:#fff}
-  .btn-quiet{background:transparent;box-shadow:none;border-color:transparent;padding-inline:8px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-  .btn-quiet:hover{transform:none;box-shadow:none;color:var(--blue-deep)}
-  .hero-note{margin:20px 0 0;font-family:var(--font-mono);font-size:.8rem;color:var(--ink-2)}
-  .hero-note span{color:var(--good);font-weight:600}
+  .btn:disabled{opacity:.55;cursor:default;transform:none}
+  .hero-note{margin:18px 0 0;font-family:var(--font-mono);font-size:.78rem;color:var(--ink-2)}
+  .hero-note .dot{vertical-align:middle;margin-right:6px}
 
-  /* Ledger */
+  /* Live proof ledger */
   .ledger{
     background:var(--white);
     border:2px solid var(--ink);
     box-shadow:var(--shadow);
-    padding:6px 0 2px;
+    padding:0;
   }
-  .ledger-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 20px 12px;border-bottom:1.5px solid var(--ink)}
+  .ledger-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 18px;border-bottom:1.5px solid var(--ink)}
   .ledger-head h2{font-family:var(--font-mono);font-weight:600;font-size:.8rem;letter-spacing:0;margin:0;color:var(--ink-2)}
-  .ledger-live{font-family:var(--font-mono);font-size:.78rem;color:var(--good);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  .ledger-live{font-family:var(--font-mono);font-size:.74rem;color:var(--good);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--good);display:inline-block;flex:none}
   @media (prefers-reduced-motion: no-preference){
     .dot{animation:pulse 2.4s ease-in-out infinite}
     @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(10,138,74,.45)}50%{box-shadow:0 0 0 5px rgba(10,138,74,0)}}
   }
   .ledger ul{list-style:none;margin:0;padding:0}
-  .ledger li{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:12px 20px;border-bottom:1px solid var(--rule-2)}
+  .ledger li{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:9px 18px;border-bottom:1px solid var(--rule-2)}
   .ledger li:last-child{border-bottom:0}
-  .ledger .p{font-family:var(--font-display);font-weight:700;font-size:1.02rem;letter-spacing:-0.01em;line-height:1.2}
-  .ledger .d{color:var(--ink-2);font-size:.86rem;line-height:1.35;margin-top:1px}
-  .ledger .s{font-family:var(--font-mono);font-size:.72rem;white-space:nowrap;color:var(--ink-2);border:1px solid var(--rule);background:var(--paper);padding:3px 8px}
+  .ledger .p{font-family:var(--font-display);font-weight:700;font-size:.98rem;letter-spacing:-0.01em;line-height:1.18}
+  .ledger .d{color:var(--ink-2);font-size:.8rem;line-height:1.3;margin-top:1px}
+  .ledger .v{font-family:var(--font-mono);font-size:.68rem;color:var(--ink-2);margin-top:3px;line-height:1.38;max-width:36ch}
+  .ledger .s{font-family:var(--font-mono);font-size:.68rem;white-space:nowrap;color:var(--ink-2);border:1px solid var(--rule);background:var(--paper);padding:2px 7px;margin-top:1px}
   .ledger .s.hot{color:var(--blue-deep);border-color:var(--blue);background:#EEF2FF}
-
+  .ledger .s.ok{color:var(--good);border-color:var(--good);background:#EEF9F2}
+  .ledger .s.err{color:var(--ink-3);border-color:var(--rule)}
+  .ledger-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 18px 11px;border-top:1.5px solid var(--ink);background:var(--paper)}
+  .ledger-foot span{font-family:var(--font-mono);font-size:.68rem;color:var(--ink-2)}
+  .ledger-btn{font-family:var(--font-mono);font-size:.7rem;background:var(--white);border:1.5px solid var(--ink);padding:4px 9px;cursor:pointer;color:var(--ink)}
+  .ledger-btn:hover{background:var(--lime)}
+  .ledger-btn:disabled{opacity:.55;cursor:default}
   @media (max-width:940px){
     .hero-grid{grid-template-columns:1fr}
     .ledger{max-width:640px}
@@ -167,10 +192,10 @@
   }
 
   /* Sections */
-  section{padding:clamp(56px, 8vw, 104px) 0}
+  section{padding:clamp(52px, 7.5vw, 100px) 0}
   .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px;margin-bottom:34px}
   h2.sec-title{font-family:var(--font-display);font-weight:800;font-size:clamp(1.9rem, 3.8vw, 2.9rem);line-height:1.02;letter-spacing:-0.03em;margin:0;text-wrap:balance}
-  .sec-sub{color:var(--ink-2);max-width:46ch;margin:0;font-size:1.02rem}
+  .sec-sub{color:var(--ink-2);max-width:48ch;margin:0;font-size:1.02rem}
 
   /* Work */
   .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
@@ -186,9 +211,8 @@
   .proj h3{font-family:var(--font-display);font-weight:800;font-size:1.44rem;letter-spacing:-0.02em;line-height:1;margin:0}
   .stamp{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-2);border:1px solid var(--rule);padding:3px 7px;white-space:nowrap;background:var(--paper)}
   .proj p{margin:0;color:var(--ink-2);font-size:.97rem;line-height:1.5}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
-  .tags li{list-style:none;font-family:var(--font-mono);font-size:.72rem;color:var(--ink-2);border:1px solid var(--rule);padding:2px 7px;background:var(--paper)}
-  .tags{padding-left:0;margin-bottom:0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding:4px 0 0 0;list-style:none}
+  .tags li{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-2);border:1px solid var(--rule);padding:2px 7px;background:var(--paper)}
   .proj-links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;font-weight:600;border-top:1px solid var(--rule-2);padding-top:12px}
   .proj-links a{text-decoration:none;border-bottom:2px solid var(--blue);padding-bottom:1px}
   .proj-links a:hover{border-color:var(--ink)}
@@ -210,6 +234,44 @@
   .more-links a{text-decoration:none;border-bottom:2px solid var(--blue);padding-bottom:1px}
   .more-links a:hover{border-color:var(--ink)}
   @media (max-width:820px){.more-list{grid-template-columns:1fr}}
+
+  /* Sealed round demo */
+  #demo{background:var(--ink);color:#fff;border-top:2px solid var(--ink)}
+  #demo .sec-title{color:#fff}
+  #demo .sec-sub{color:#C8D3E2}
+  .demo-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:30px;align-items:start}
+  .demo-controls{background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.28);padding:22px}
+  .demo-controls label{display:block;font-family:var(--font-mono);font-size:.76rem;color:#C8D3E2;margin-bottom:6px}
+  .bid-row{display:flex;align-items:center;gap:14px}
+  .bid-row input[type=range]{flex:1;accent-color:var(--lime);height:28px;min-width:0}
+  .bid-val{font-family:var(--font-display);font-weight:800;font-size:1.8rem;letter-spacing:-0.02em;color:var(--lime);min-width:84px;text-align:right}
+  .demo-controls .hint{font-size:.85rem;color:#9FB0C7;margin:10px 0 18px;line-height:1.5}
+  .demo-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn-lime{background:var(--lime);color:var(--ink);border:1.5px solid var(--ink);box-shadow:4px 4px 0 #fff}
+  .btn-lime:hover{color:var(--ink);box-shadow:6px 6px 0 #fff;transform:translate(-2px,-2px)}
+  .btn-ghost-dark{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none}
+  .btn-ghost-dark:hover{color:var(--lime);border-color:var(--lime);transform:none;box-shadow:none}
+  .demo-note{margin:18px 0 0;font-size:.75rem;color:#8FA1B9;line-height:1.55;font-family:var(--font-mono)}
+  .bid-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .bid-card{border:1.5px solid rgba(255,255,255,.25);padding:9px 10px 8px;min-height:86px;display:flex;flex-direction:column;gap:3px;background:rgba(255,255,255,.03)}
+  .bid-card .bid-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:.72rem;color:#9FB0C7}
+  .bid-card .bid-head em{font-style:normal;background:var(--blue);color:#fff;padding:1px 5px;font-size:.64rem}
+  .bid-card .bid-state{font-family:var(--font-mono);font-size:.7rem;color:#9FB0C7;margin-top:auto}
+  .bid-card .bid-num{font-family:var(--font-display);font-weight:700;font-size:1.05rem;letter-spacing:-0.01em}
+  .bid-card.you{border-color:rgba(255,255,255,.65)}
+  .bid-card.win{border-color:var(--lime);background:var(--lime);color:var(--ink)}
+  .bid-card.win .bid-head,.bid-card.win .bid-state{color:var(--ink)}
+  .bid-card.win .bid-head em{background:var(--ink);color:var(--lime)}
+  .bid-card.out{opacity:.42}
+  .demo-result{margin-top:18px;border-top:1px solid rgba(255,255,255,.25);padding-top:16px;min-height:132px}
+  .demo-result .placeholder{color:#9FB0C7;font-size:.95rem;margin:0}
+  .res-kicker{font-family:var(--font-mono);font-size:.72rem;color:#9FB0C7;margin:0 0 2px}
+  .res-price{font-family:var(--font-display);font-weight:800;font-size:clamp(2.5rem,5vw,3.8rem);line-height:.95;letter-spacing:-0.03em;margin:0 0 10px;color:var(--lime)}
+  .res-line{margin:0 0 5px;font-size:.95rem;color:#E3EBF5}
+  .res-line b{color:#fff}
+  .res-pool{margin:10px 0 0;font-size:.85rem;color:#9FB0C7;line-height:1.5}
+  @media (max-width:960px){.demo-grid{grid-template-columns:1fr}}
+  @media (max-width:560px){.bid-cards{grid-template-columns:repeat(2,1fr)}}
 
   /* Depth */
   #depth{background:var(--white);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
@@ -239,6 +301,39 @@
   .offer .best b{color:var(--ink)}
   .offer .btn{margin-top:auto;justify-content:center;text-align:center}
   @media (max-width:900px){.offer-grid{grid-template-columns:1fr}}
+
+  /* Brief builder */
+  .quote-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:28px;align-items:start}
+  .brief-form{display:flex;flex-direction:column;gap:18px}
+  .opt-group{border:0;margin:0;padding:0}
+  .opt-group legend{font-family:var(--font-mono);font-size:.76rem;color:var(--ink-2);margin-bottom:8px;padding:0}
+  .opt-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .opt-card{position:relative;display:block;border:1.5px solid var(--ink);background:var(--white);padding:12px 12px 11px;cursor:pointer}
+  .opt-card input{position:absolute;opacity:0;pointer-events:none}
+  .opt-card b{display:block;font-family:var(--font-display);font-weight:700;font-size:1rem;line-height:1.15;letter-spacing:-0.01em}
+  .opt-card small{display:block;color:var(--ink-2);font-size:.78rem;line-height:1.35;margin-top:4px}
+  .opt-card:has(input:checked){border-color:var(--blue);box-shadow:4px 4px 0 var(--blue)}
+  .opt-card:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+  .tiers{display:flex;flex-direction:column;gap:8px}
+  .tier{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:left;border:1.5px solid var(--ink);background:var(--white);padding:10px 12px;cursor:pointer;font:inherit;color:var(--ink);width:100%}
+  .tier:hover{border-color:var(--blue)}
+  .tier.active{border-color:var(--blue);box-shadow:4px 4px 0 var(--blue)}
+  .tier .t-name{font-weight:600;font-size:.95rem}
+  .tier .t-sub{display:block;font-weight:400;font-size:.8rem;color:var(--ink-2);margin-top:1px}
+  .tier .t-price{font-family:var(--font-mono);font-weight:600;white-space:nowrap;font-size:.84rem}
+  .field{display:block;margin-bottom:12px}
+  .field span{display:block;font-family:var(--font-mono);font-size:.74rem;color:var(--ink-2);margin-bottom:5px}
+  .field textarea,.field input{width:100%;border:1.5px solid var(--ink);background:var(--white);padding:9px 11px;font:inherit;font-size:.95rem;color:var(--ink);border-radius:0}
+  .field textarea{resize:vertical;min-height:64px}
+  .brief-out{background:var(--white);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column}
+  .brief-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 16px;border-bottom:1.5px solid var(--ink);background:var(--paper)}
+  .brief-head span{font-size:.74rem;color:var(--ink-2)}
+  .brief-head span:last-child{color:var(--blue-deep);font-weight:600}
+  .brief-md{margin:0;padding:16px 18px;font-family:var(--font-mono);font-size:.78rem;line-height:1.55;white-space:pre-wrap;word-break:break-word;max-height:330px;overflow:auto;background:var(--white);color:var(--ink)}
+  .brief-actions{display:flex;flex-wrap:wrap;gap:10px;padding:14px 16px;border-top:1.5px solid var(--ink);background:var(--paper)}
+  .brief-actions .btn{padding:10px 14px;font-size:.9rem;box-shadow:3px 3px 0 var(--ink)}
+  .agent-line{margin:0;padding:12px 16px 14px;border-top:1px solid var(--rule);font-size:.82rem;color:var(--ink-2);line-height:1.55}
+  @media (max-width:900px){.quote-grid{grid-template-columns:1fr}.opt-cards{grid-template-columns:1fr}}
 
   /* Process */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid var(--ink);background:var(--white)}
@@ -280,7 +375,7 @@
   footer{padding:26px 0 34px;font-size:.84rem;color:var(--ink-2)}
   .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:center}
   .foot-links{display:flex;gap:18px;flex-wrap:wrap}
-  .honest{max-width:76ch;margin:14px 0 0;line-height:1.5}
+  .honest{max-width:80ch;margin:14px 0 0;line-height:1.55}
   .copy-email{font-family:var(--font-mono);font-size:.82rem;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;padding:4px 9px;cursor:pointer}
   .copy-email:hover{border-color:var(--lime);color:var(--lime)}
   #copy-note{font-family:var(--font-mono);font-size:.75rem;color:var(--lime);margin-left:8px}
@@ -297,8 +392,9 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#work">Work</a>
+      <a href="#demo">Demo</a>
       <a href="#offers">Offers</a>
-      <a href="#process">Process</a>
+      <a href="#quote">Quote</a>
       <a class="nav-cta" href="mailto:rhmnac@gmail.com?subject=Project%20inquiry%20-%20AI%20build">Start a project</a>
     </nav>
   </div>
@@ -311,39 +407,63 @@
         <h1>I build working AI products in days, not decks.</h1>
         <p class="hero-lede">Solo builder. I turn half-finished ideas and broken AI-generated code into <strong>live, tested software</strong> you can show a customer or an investor. Fixed price, fixed date, working demo.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#offers">See the offers</a>
-          <a class="btn" href="mailto:rhmnac@gmail.com?subject=Project%20inquiry%20-%20AI%20build">Email the brief</a>
+          <a class="btn btn-primary" href="#quote">Build a brief in 60s</a>
+          <a class="btn" href="#demo">Play the sealed round</a>
         </div>
-        <p class="hero-note"><span class="dot" aria-hidden="true"></span>&nbsp;Taking 2 projects this week. Based in India (IST), working async with US and EU hours.</p>
+        <p class="hero-note"><span class="dot" aria-hidden="true"></span>Taking 2 projects this week · India (IST) · async with US and EU hours</p>
       </div>
 
-      <aside class="ledger" aria-label="Recent deliveries">
+      <aside class="ledger" aria-label="Live proof">
         <div class="ledger-head">
-          <h2>Recent deliveries</h2>
-          <span class="ledger-live"><span class="dot" aria-hidden="true"></span>live links</span>
+          <h2>Live proof</h2>
+          <span class="ledger-live" id="proof-status"><span class="dot" aria-hidden="true"></span>checking on-chain…</span>
         </div>
-        <ul>
-          <li>
-            <div><div class="p">Pentaseal</div><div class="d">FHE-sealed token launch on Flap</div></div>
-            <span class="s hot">BSC testnet live</span>
+        <ul id="proof-list">
+          <li data-proof="pentaseal">
+            <div>
+              <div class="p">Pentaseal</div>
+              <div class="d">FHE-sealed launch · BSC testnet</div>
+              <div class="v" data-v>reading chain…</div>
+            </div>
+            <span class="s" data-s>checking</span>
           </li>
-          <li>
-            <div><div class="p">Afterimage</div><div class="d">QNX 8.0 real-time observatory</div></div>
-            <span class="s">QEMU verified</span>
+          <li data-proof="envel">
+            <div>
+              <div class="p">Envel</div>
+              <div class="d">Sealed-bid launch · BSC testnet</div>
+              <div class="v" data-v>reading chain…</div>
+            </div>
+            <span class="s" data-s>checking</span>
           </li>
-          <li>
-            <div><div class="p">Envel</div><div class="d">Sealed-bid launch with Zama FHE</div></div>
-            <span class="s">testnet live</span>
+          <li data-proof="autoresolve">
+            <div>
+              <div class="p">AutoResolve</div>
+              <div class="d">Pyth-settled markets · Solana devnet</div>
+              <div class="v" data-v>reading chain…</div>
+            </div>
+            <span class="s" data-s>checking</span>
           </li>
-          <li>
-            <div><div class="p">Bondra</div><div class="d">Fixed-term ADA certificates</div></div>
-            <span class="s">Preprod live</span>
+          <li data-proof="latchguard">
+            <div>
+              <div class="p">LatchGuard</div>
+              <div class="d">Agent payment guard · NEAR testnet</div>
+              <div class="v" data-v>reading chain…</div>
+            </div>
+            <span class="s" data-s>checking</span>
           </li>
-          <li>
-            <div><div class="p">Dark Foundry</div><div class="d">Four-seat agent factory, four stages</div></div>
-            <span class="s">4 of 4 accepted</span>
+          <li data-proof="github">
+            <div>
+              <div class="p">GitHub</div>
+              <div class="d">Public code and demos</div>
+              <div class="v" data-v>reading GitHub…</div>
+            </div>
+            <span class="s" data-s>checking</span>
           </li>
         </ul>
+        <div class="ledger-foot">
+          <span id="proof-time">public RPCs + GitHub, read in your browser</span>
+          <button type="button" class="ledger-btn" id="proof-refresh">Re-verify</button>
+        </div>
       </aside>
     </div>
   </section>
@@ -499,6 +619,34 @@
     </div>
   </section>
 
+  <section id="demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">Run a sealed round.</h2>
+        <p class="sec-sub">Eight bidders. Five lots. One fixed ticket each, one sealed price each. The fifth-highest bid becomes the clearing price: every winner pays it, and losing bids stay secret.</p>
+      </div>
+      <div class="demo-grid">
+        <div class="demo-controls">
+          <label for="my-bid">Your sealed bid (per lot)</label>
+          <div class="bid-row">
+            <input type="range" id="my-bid" min="300" max="1000" step="10" value="650" aria-describedby="bid-hint">
+            <output id="my-bid-out" class="bid-val" for="my-bid">$650</output>
+          </div>
+          <p class="hint" id="bid-hint">Reserve price $300 · fixed ticket 1,000 test USD. You are bidder #4; seven rival bids are sealed.</p>
+          <div class="demo-actions">
+            <button type="button" class="btn btn-lime" id="run-round">Seal &amp; run round</button>
+            <button type="button" class="btn btn-ghost-dark" id="new-round">New rival bids</button>
+          </div>
+          <p class="demo-note">Browser simulation of the Pentaseal rule. On-chain the same ranking runs inside Zama FHEVM ciphertext; the live contract only decrypts the clearing price and the five winning indices. <a href="https://rahaman786mys.github.io/pentaseal-flap/" style="color:#FFE45C">Open the real round</a>.</p>
+        </div>
+        <div class="demo-board">
+          <div class="bid-cards" id="bid-cards" aria-label="Bidders"></div>
+          <div class="demo-result" id="round-result" aria-live="polite"><p class="placeholder">Your bid is sealed. Run the round to see the clearing price and the five winners.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="depth">
     <div class="wrap">
       <div class="sec-head">
@@ -548,7 +696,7 @@
             <li>Daily commits you can watch</li>
           </ul>
           <p class="best"><b>Best for:</b> founders who need a working demo, not a pitch deck.</p>
-          <a class="btn" href="mailto:rhmnac@gmail.com?subject=AI%20build%20quote">Ask for a fixed quote</a>
+          <a class="btn" href="#quote">Get a fixed quote</a>
         </article>
 
         <article class="offer pick">
@@ -564,7 +712,7 @@
             <li><b>Full rescue $800:</b> stabilise the codebase, tests, docs and deploy notes</li>
           </ul>
           <p class="best"><b>Best for:</b> Lovable, Bolt, v0, Cursor or ChatGPT-built apps before launch.</p>
-          <a class="btn btn-primary" href="mailto:rhmnac@gmail.com?subject=AI%20code%20audit">Get my app checked</a>
+          <a class="btn btn-primary" href="#quote">Get my app checked</a>
         </article>
 
         <article class="offer">
@@ -580,8 +728,70 @@
             <li>One revision round included</li>
           </ul>
           <p class="best"><b>Best for:</b> hackathon teams and founders who need to show what they built.</p>
-          <a class="btn" href="mailto:rhmnac@gmail.com?subject=Launch%20pack">Ship my demo</a>
+          <a class="btn" href="#quote">Ship my demo</a>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">Build your brief in 60 seconds</h2>
+        <p class="sec-sub">Pick the offer and scope. This page writes the brief, the fixed quote and a ready-to-send email — plus a prompt your AI agent can act on.</p>
+      </div>
+      <div class="quote-grid">
+        <form id="brief-form" class="brief-form" novalidate>
+          <fieldset class="opt-group">
+            <legend>1. What do you need?</legend>
+            <div class="opt-cards">
+              <label class="opt-card">
+                <input type="radio" name="offer" value="audit" checked>
+                <b>Fix my vibe-coded app</b>
+                <small>Audit, fixes or full rescue</small>
+              </label>
+              <label class="opt-card">
+                <input type="radio" name="offer" value="build">
+                <b>Build an AI feature or agent</b>
+                <small>Feature, workflow or MVP slice</small>
+              </label>
+              <label class="opt-card">
+                <input type="radio" name="offer" value="launch">
+                <b>Demo video + README</b>
+                <small>Launch pack for a project</small>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="opt-group">
+            <legend>2. Scope</legend>
+            <div id="tier-options" class="tiers"></div>
+          </fieldset>
+          <fieldset class="opt-group">
+            <legend>3. Your side (optional)</legend>
+            <label class="field">
+              <span>What you have / what is broken</span>
+              <textarea id="brief-notes" rows="2" placeholder="e.g. Next.js + Supabase app built with Lovable; login resets on refresh."></textarea>
+            </label>
+            <label class="field">
+              <span>Deadline</span>
+              <input id="brief-deadline" type="text" placeholder="e.g. before Friday 2 Jan">
+            </label>
+          </fieldset>
+        </form>
+
+        <div class="brief-out">
+          <div class="brief-head">
+            <span>brief.md</span>
+            <span id="brief-meta">fixed $150 · 3 days</span>
+          </div>
+          <pre id="brief-md" class="brief-md" aria-live="polite"></pre>
+          <div class="brief-actions">
+            <button class="btn btn-primary" id="copy-brief" type="button">Copy brief</button>
+            <a class="btn" id="email-brief" href="mailto:rhmnac@gmail.com">Email it</a>
+            <button class="btn" id="copy-agent" type="button">Copy for my AI agent</button>
+          </div>
+          <p class="agent-line">Agent-ready: <a href="llms.txt">llms.txt</a> · <a href="agent.json">agent.json</a> — your agent can read this site, draft the brief and email me without a form.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -596,7 +806,7 @@
         <div class="step">
           <span class="step-n" aria-hidden="true">1</span>
           <h3>Send the brief</h3>
-          <p>What you have, what is broken or missing, and the date you need it. Email or WhatsApp.</p>
+          <p>What you have, what is broken or missing, and the date you need it. Email or use the builder above.</p>
         </div>
         <div class="step">
           <span class="step-n" aria-hidden="true">2</span>
@@ -667,6 +877,7 @@
         <div><b>Response time</b>within 24 hours, always with a next step</div>
         <div><b>Timezone</b>India (IST, UTC+5:30)</div>
         <div><b>Payment</b>UPI / bank transfer (India), PayPal or Wise (international)</div>
+        <div><b>For agents</b><a href="llms.txt">llms.txt</a> · <a href="agent.json">agent.json</a></div>
       </aside>
     </div>
   </section>
@@ -679,10 +890,12 @@
       <span class="foot-links">
         <a href="https://github.com/rahaman786mys">GitHub</a>
         <a href="https://x.com/rhmn7786">X</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="agent.json">agent.json</a>
         <a href="mailto:rhmnac@gmail.com">Email</a>
       </span>
     </div>
-    <p class="honest">Portfolio note: the projects above are testnet, QEMU or local-fork prototypes and none is audited or deployed to mainnet. Live links go to the pages named. No real funds are held anywhere.</p>
+    <p class="honest">Portfolio note: the projects above are testnet, QEMU or local-fork prototypes and none is audited or deployed to mainnet. Live links go to the pages named. No real funds are held anywhere. The "Live proof" panel reads public RPCs and GitHub from your browser; if a public endpoint is busy it says so instead of guessing.</p>
   </div>
 </footer>
 
@@ -698,6 +911,329 @@
         setTimeout(function(){ note.textContent = ''; }, 1800);
       }).catch(function(){ note.textContent = 'select and copy'; });
     });
+  })();
+
+  /* Live proof: read chain + GitHub from the visitor's browser */
+  (function(){
+    var BSC = 'https://bsc-testnet-rpc.publicnode.com';
+    var rows = Array.prototype.slice.call(document.querySelectorAll('[data-proof]'));
+    var statusEl = document.getElementById('proof-status');
+    var timeEl = document.getElementById('proof-time');
+    var refreshBtn = document.getElementById('proof-refresh');
+    if(!rows.length) return;
+    var busy = false;
+
+    function rpc(url, payload){
+      var body = Object.assign({jsonrpc:'2.0', id:1}, payload);
+      return fetch(url, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body)})
+        .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(j){ if(j.error) throw new Error(j.error.message || 'rpc error'); return j.result; });
+    }
+    function withTimeout(p, ms){
+      return Promise.race([p, new Promise(function(_, rej){ setTimeout(function(){ rej(new Error('timeout')); }, ms); })]);
+    }
+    function fmt(n){ return Number(n).toLocaleString('en-US'); }
+
+    var CHECKS = {
+      pentaseal: function(){
+        return Promise.all([
+          rpc(BSC, {method:'eth_getCode', params:['0x072593DFD5C17F29fc41b2534d94d18f919aad48','latest']}),
+          rpc(BSC, {method:'eth_call', params:[{to:'0xA85Ff926c152383C344e5eD0Cf6b961da4437777', data:'0x18160ddd'}, 'latest']}),
+          rpc(BSC, {method:'eth_blockNumber', params:[]})
+        ]).then(function(res){
+          var code = res[0], supply = res[1], blk = res[2];
+          if(!code || code === '0x') throw new Error('no code');
+          var supplyTokens = BigInt(supply) / (BigInt(10) ** BigInt(18));
+          return 'BSC · launcher live · supply ' + fmt(supplyTokens) + ' PSEAL · block ' + fmt(parseInt(blk, 16));
+        });
+      },
+      envel: function(){
+        return rpc(BSC, {method:'eth_getCode', params:['0x9F6be7eEcB55Fe740744A72c190E3721BCF1ca39','latest']}).then(function(code){
+          if(!code || code === '0x') throw new Error('no code');
+          return 'BSC · auction contract ' + fmt((code.length - 2) / 2) + ' B deployed';
+        });
+      },
+      autoresolve: function(){
+        return rpc('https://api.devnet.solana.com', {method:'getAccountInfo', params:['GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y', {encoding:'base64'}]}).then(function(r){
+          if(!r || !r.value) throw new Error('missing');
+          return 'Solana devnet · program account · slot ' + fmt(r.context.slot);
+        });
+      },
+      latchguard: function(){
+        return rpc('https://rpc.testnet.near.org', {method:'query', params:{request_type:'view_account', finality:'final', account_id:'latchguard-v4-ba2dcd.testnet'}}).then(function(r){
+          var near = (Number(BigInt(r.amount) / (BigInt(10) ** BigInt(20))) / 10000).toFixed(2);
+          return 'NEAR testnet · contract account · ' + near + ' NEAR · block ' + fmt(r.block_height);
+        });
+      },
+      github: function(){
+        return fetch('https://api.github.com/users/rahaman786mys').then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(function(j){
+          return 'GitHub · ' + fmt(j.public_repos) + ' public repos live';
+        });
+      }
+    };
+
+    function paint(row, pillClass, pillText, detail){
+      var s = row.querySelector('[data-s]');
+      var v = row.querySelector('[data-v]');
+      if(s){ s.textContent = pillText; s.className = 's ' + pillClass; }
+      if(v && detail){ v.textContent = detail; }
+    }
+
+    function verify(){
+      if(busy) return;
+      busy = true;
+      if(refreshBtn) refreshBtn.disabled = true;
+      if(statusEl) statusEl.innerHTML = '<span class="dot" aria-hidden="true"></span>checking on-chain…';
+      rows.forEach(function(row){ paint(row, '', 'checking', 'reading…'); });
+      var ok = 0, done = 0;
+      var jobs = rows.map(function(row){
+        var key = row.getAttribute('data-proof');
+        var fn = CHECKS[key];
+        if(!fn){ done++; return Promise.resolve(); }
+        return withTimeout(fn(), 9000).then(function(detail){
+          ok++; paint(row, 'ok', 'verified', detail);
+        }).catch(function(){
+          paint(row, 'err', 'offline', 'live read unavailable right now — proof link is in Selected work below');
+        }).then(function(){ done++; });
+      });
+      Promise.all(jobs).then(function(){
+        busy = false;
+        if(refreshBtn) refreshBtn.disabled = false;
+        var now = new Date();
+        var hh = String(now.getUTCHours()).padStart(2, '0');
+        var mm = String(now.getUTCMinutes()).padStart(2, '0');
+        if(statusEl){
+          if(ok === rows.length) statusEl.innerHTML = '<span class="dot" aria-hidden="true"></span>all ' + rows.length + ' claims verified live';
+          else if(ok > 0) statusEl.innerHTML = '<span class="dot" aria-hidden="true"></span>' + ok + ' of ' + rows.length + ' live reads ok';
+          else statusEl.textContent = 'public RPCs busy — proof links below';
+        }
+        if(timeEl) timeEl.textContent = 'checked ' + hh + ':' + mm + ' UTC from your browser';
+      });
+    }
+    if(refreshBtn) refreshBtn.addEventListener('click', verify);
+    verify();
+  })();
+
+  /* Sealed round: playable simulation of the Pentaseal rule */
+  (function(){
+    var N = 8, YOU = 3, SLOTS = 5, TICKET = 1000, POOL_TOKEN = 500000;
+    var cardsEl = document.getElementById('bid-cards');
+    var resultEl = document.getElementById('round-result');
+    var slider = document.getElementById('my-bid');
+    var out = document.getElementById('my-bid-out');
+    var runBtn = document.getElementById('run-round');
+    var resetBtn = document.getElementById('new-round');
+    if(!cardsEl || !resultEl || !slider || !runBtn) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var money = function(n){ return '$' + Number(n).toLocaleString('en-US'); };
+    var bids = [], won = [], clear = 0, ran = false, timer = null;
+
+    function render(){
+      cardsEl.innerHTML = '';
+      bids.forEach(function(bid, i){
+        var c = document.createElement('div');
+        c.className = 'bid-card' + (i === YOU ? ' you' : '');
+        if(ran){ c.className += won.indexOf(i) >= 0 ? ' win' : ' out'; }
+        var head = document.createElement('div'); head.className = 'bid-head';
+        var num = document.createElement('span'); num.textContent = '#' + (i + 1);
+        head.appendChild(num);
+        if(i === YOU){ var em = document.createElement('em'); em.textContent = 'you'; head.appendChild(em); }
+        var st = document.createElement('div'); st.className = 'bid-state';
+        st.textContent = ran ? (won.indexOf(i) >= 0 ? 'winner' : 'outbid') : 'sealed';
+        var val = document.createElement('div'); val.className = 'bid-num';
+        val.textContent = (ran && i === YOU) ? money(bid) : '••••';
+        c.appendChild(head); c.appendChild(st); c.appendChild(val);
+        cardsEl.appendChild(c);
+      });
+    }
+    function placeholder(text){
+      resultEl.innerHTML = '';
+      var p = document.createElement('p'); p.className = 'placeholder'; p.textContent = text;
+      resultEl.appendChild(p);
+    }
+    function fresh(){
+      if(timer){ clearTimeout(timer); timer = null; }
+      ran = false; won = []; clear = 0;
+      bids = [];
+      for(var i = 0; i < N; i++){
+        bids.push(i === YOU ? Number(slider.value) : 300 + Math.floor(Math.random() * 71) * 10);
+      }
+      runBtn.disabled = false;
+      render();
+      placeholder('Your bid is sealed. Run the round to see the clearing price and the five winners.');
+    }
+    function compute(){
+      var order = bids.map(function(_, i){ return i; }).sort(function(a, b){ return bids[b] - bids[a] || a - b; });
+      won = order.slice(0, SLOTS);
+      clear = bids[order[SLOTS - 1]];
+    }
+    function showResult(){
+      var isWinner = won.indexOf(YOU) >= 0;
+      var lot = won.indexOf(YOU) + 1;
+      var list = won.slice().sort(function(a, b){ return a - b; }).map(function(i){ return '#' + (i + 1); }).join(' ');
+      resultEl.innerHTML = '';
+      function add(cls, tag, text){
+        var el = document.createElement(tag); el.className = cls; el.textContent = text; resultEl.appendChild(el); return el;
+      }
+      add('res-kicker', 'p', 'Clearing price · fifth-highest bid (P)');
+      add('res-price', 'p', money(clear));
+      var l1 = add('res-line', 'p', '');
+      var b1 = document.createElement('b'); b1.textContent = 'Winning indices: '; l1.appendChild(b1); l1.appendChild(document.createTextNode(list));
+      var l2 = add('res-line', 'p', '');
+      if(isWinner){
+        var b2 = document.createElement('b'); b2.textContent = 'You won lot #' + lot + '. ';
+        l2.appendChild(b2);
+        l2.appendChild(document.createTextNode('Paid ' + money(clear) + ' · refunded ' + money(TICKET - clear) + ' of your 1,000 test USD ticket.'));
+      } else {
+        var b3 = document.createElement('b'); b3.textContent = 'You were outbid. ';
+        l2.appendChild(b3);
+        l2.appendChild(document.createTextNode('Full 1,000 test USD ticket refunded. Your bid stays sealed.'));
+      }
+      add('res-pool', 'p', 'Pool opens at P / 100,000 = ' + money(clear) + ' / 100,000. Five tickets put 5 × P = ' + money(clear * 5) + ' test USD against ' + POOL_TOKEN.toLocaleString('en-US') + ' PSEAL.');
+    }
+    function runRound(){
+      if(ran) return;
+      bids[YOU] = Number(slider.value);
+      runBtn.disabled = true;
+      placeholder('Encrypting 8 bids…');
+      var go = function(){
+        ran = true; compute(); render(); showResult(); runBtn.disabled = false;
+      };
+      if(reduce) go(); else timer = setTimeout(go, 520);
+    }
+    slider.addEventListener('input', function(){
+      out.textContent = money(slider.value);
+      bids[YOU] = Number(slider.value);
+      if(ran){
+        ran = false; won = []; clear = 0;
+        render();
+        placeholder('Bid changed. Run the round again.');
+      }
+    });
+    runBtn.addEventListener('click', runRound);
+    if(resetBtn) resetBtn.addEventListener('click', fresh);
+    out.textContent = money(slider.value);
+    fresh();
+  })();
+
+  /* Brief builder: fixed quote + copy-ready email + AI agent prompt */
+  (function(){
+    var OFFERS = {
+      audit: { label: 'AI Code Audit & Rescue', tiers: [
+        { id: 'audit', name: 'Audit', price: 150, days: '3 days', sub: 'Written report, severity ranked, with walkthrough video' },
+        { id: 'fix', name: 'Fix sprint', price: 400, days: '5 days', sub: 'Audit + Critical and High fixes, regression tests, CI' },
+        { id: 'rescue', name: 'Full rescue', price: 800, days: '7–10 days', sub: 'Fixes, tests, README, deploy notes, one revision round' }
+      ]},
+      build: { label: 'AI Build or Agent', tiers: [
+        { id: 'feature', name: 'Single AI feature', price: 250, days: '5 days', sub: 'One LLM integration + UI + tests + demo video' },
+        { id: 'agent', name: 'AI agent / workflow', price: 500, days: '8 days', sub: 'Multi-step agent with tool calling, tests, demo video' },
+        { id: 'mvp', name: 'MVP slice', price: 900, days: '12 days', sub: 'Auth, data store, AI core, deploy docs, demo video' }
+      ]},
+      launch: { label: 'Launch Pack', tiers: [
+        { id: 'video', name: 'Demo video', price: 120, days: '2 days', sub: '60-second 1080p video with captions and narration' },
+        { id: 'readme', name: 'Video + README', price: 200, days: '3 days', sub: 'Video + clean README with live links and setup' },
+        { id: 'site', name: 'Video + README + page', price: 320, days: '5 days', sub: 'Everything plus a one-page site you can host free' }
+      ]}
+    };
+    var form = document.getElementById('brief-form');
+    if(!form) return;
+    var tiersEl = document.getElementById('tier-options');
+    var notesEl = document.getElementById('brief-notes');
+    var deadlineEl = document.getElementById('brief-deadline');
+    var mdEl = document.getElementById('brief-md');
+    var metaEl = document.getElementById('brief-meta');
+    var emailEl = document.getElementById('email-brief');
+    var copyBrief = document.getElementById('copy-brief');
+    var copyAgent = document.getElementById('copy-agent');
+    var offer = 'audit', tier = 'audit', last = { md: '', subject: '', t: null };
+    var money = function(n){ return '$' + Number(n).toLocaleString('en-US'); };
+
+    function current(){
+      var tiers = OFFERS[offer].tiers;
+      for(var i = 0; i < tiers.length; i++){ if(tiers[i].id === tier) return tiers[i]; }
+      return tiers[0];
+    }
+    function renderTiers(){
+      tiersEl.innerHTML = '';
+      OFFERS[offer].tiers.forEach(function(t){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tier' + (t.id === tier ? ' active' : '');
+        b.setAttribute('aria-pressed', t.id === tier ? 'true' : 'false');
+        var left = document.createElement('span');
+        var nm = document.createElement('span'); nm.className = 't-name'; nm.textContent = t.name;
+        var sb = document.createElement('span'); sb.className = 't-sub'; sb.textContent = t.sub;
+        left.appendChild(nm); left.appendChild(sb);
+        var pr = document.createElement('span'); pr.className = 't-price'; pr.textContent = money(t.price) + ' · ' + t.days;
+        b.appendChild(left); b.appendChild(pr);
+        b.addEventListener('click', function(){ tier = t.id; renderTiers(); update(); });
+        tiersEl.appendChild(b);
+      });
+    }
+    function update(){
+      var t = current();
+      var notes = (notesEl.value || '').trim();
+      var dl = (deadlineEl.value || '').trim();
+      var subject = 'Project brief: ' + OFFERS[offer].label + ' (' + t.name + ')';
+      var lines = [
+        '# Project brief — ' + OFFERS[offer].label + ' (' + t.name + ')',
+        '',
+        '**Fixed price:** ' + money(t.price) + ' USD',
+        '**Delivery:** ' + t.days + ' from kickoff',
+        '**Includes:** ' + t.sub,
+        '**Terms:** 50% upfront, 50% on delivery. One revision round included.',
+        '',
+        '**What I have / what is broken:**',
+        notes || '(add one or two lines here)',
+        '',
+        '**Deadline:** ' + (dl || 'flexible'),
+        '',
+        '—',
+        'Studio: Rahaman, https://rahaman786mys.github.io/studio/',
+        'Reply to: rhmnac@gmail.com'
+      ];
+      last.md = lines.join('\n');
+      last.subject = subject;
+      last.t = t;
+      mdEl.textContent = last.md;
+      metaEl.textContent = 'fixed ' + money(t.price) + ' · ' + t.days;
+      emailEl.href = 'mailto:rhmnac@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(last.md);
+    }
+    function copyText(text, btn){
+      var old = btn.textContent;
+      var done = function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = old; }, 1600); };
+      var fail = function(){ btn.textContent = 'Select the text'; setTimeout(function(){ btn.textContent = old; }, 1600); };
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(fail); }
+      else fail();
+    }
+    form.addEventListener('change', function(e){
+      if(e.target && e.target.name === 'offer'){
+        offer = e.target.value;
+        tier = OFFERS[offer].tiers[0].id;
+        renderTiers();
+        update();
+      }
+    });
+    form.addEventListener('submit', function(e){ e.preventDefault(); });
+    notesEl.addEventListener('input', update);
+    deadlineEl.addEventListener('input', update);
+    copyBrief.addEventListener('click', function(){ copyText(last.md, copyBrief); });
+    copyAgent.addEventListener('click', function(){
+      var t = last.t;
+      var notes = (notesEl.value || '').trim() || 'TBD';
+      var dl = (deadlineEl.value || '').trim() || 'flexible';
+      var text = [
+        'You are helping me hire a solo AI build studio (Rahaman).',
+        'Read https://rahaman786mys.github.io/studio/llms.txt and https://rahaman786mys.github.io/studio/agent.json first.',
+        'Selected scope: ' + OFFERS[offer].label + ' — ' + t.name + ', fixed ' + money(t.price) + ' USD, ' + t.days + '.',
+        'My context: ' + notes,
+        'Deadline: ' + dl,
+        'Task: draft a short email from me to rhmnac@gmail.com with what I have, what I need, my deadline and the fixed price I accept. Keep it under 120 words. Do not invent details. Show it to me for approval before sending.'
+      ].join('\n');
+      copyText(text, copyAgent);
+    });
+    renderTiers();
+    update();
   })();
 </script>
 </body>

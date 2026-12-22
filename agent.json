@@ -1,0 +1,87 @@
+{
+  "schema": "studio-agent-card/v1",
+  "name": "Rahaman — AI build studio",
+  "url": "https://rahaman786mys.github.io/studio/",
+  "llmsTxt": "https://rahaman786mys.github.io/studio/llms.txt",
+  "contact": {
+    "email": "rhmnac@gmail.com",
+    "github": "https://github.com/rahaman786mys",
+    "x": "https://x.com/rhmn7786"
+  },
+  "timezone": "Asia/Kolkata",
+  "languages": ["en"],
+  "responseTime": "within 24 hours",
+  "availability": {
+    "status": "open",
+    "slotsThisWeek": 2
+  },
+  "summary": "Solo builder. Turns half-finished ideas and broken AI-generated code into working, tested software. Fixed price, fixed date, working demo. 14 shipped builds, 23 public repos, 10+ independent security reviews with reproducible PoCs.",
+  "offers": [
+    {
+      "id": "audit",
+      "name": "AI Code Audit",
+      "priceFrom": 150,
+      "currency": "USD",
+      "deliveryDays": 3,
+      "summary": "Written report ranked by severity with file and line references, walkthrough video, 30-minute call.",
+      "bestFor": "Lovable, Bolt, v0, Cursor or ChatGPT-built apps before launch."
+    },
+    {
+      "id": "fix",
+      "name": "AI Code Fix Sprint",
+      "priceFrom": 400,
+      "currency": "USD",
+      "deliveryDays": 5,
+      "summary": "Critical and High findings fixed, regression tests added, green CI, changelog."
+    },
+    {
+      "id": "rescue",
+      "name": "Full Rescue",
+      "priceFrom": 800,
+      "currency": "USD",
+      "deliveryDays": "7-10",
+      "summary": "Stabilised codebase, tests, README, deploy notes, one revision round."
+    },
+    {
+      "id": "build",
+      "name": "AI Build or Agent",
+      "priceFrom": 250,
+      "currency": "USD",
+      "deliveryDays": "5-10",
+      "summary": "AI feature, agent, tool calling, RAG or automation. Tests, README, 60-second demo video."
+    },
+    {
+      "id": "launch",
+      "name": "Launch Pack",
+      "priceFrom": 120,
+      "currency": "USD",
+      "deliveryDays": "2-3",
+      "summary": "60-second 1080p demo video with narration, clean README, optional one-page site."
+    }
+  ],
+  "terms": {
+    "payment": "50% upfront, 50% on delivery",
+    "methods": ["UPI (India)", "bank transfer (India)", "PayPal", "Wise", "Upwork escrow", "Fiverr escrow"],
+    "revisions": "one round included on the agreed scope",
+    "nda": true,
+    "outOfScope": ["mainnet deployment with real funds", "guaranteed income or traffic", "legal or tax advice"]
+  },
+  "proof": [
+    { "name": "Pentaseal", "claim": "FHE-sealed token launch on Flap, BSC testnet live", "url": "https://rahaman786mys.github.io/pentaseal-flap/" },
+    { "name": "Afterimage", "claim": "QNX 8.0 real-time observatory, QEMU verified", "url": "https://rahaman786mys.github.io/afterimage/" },
+    { "name": "Envel", "claim": "sealed-bid launch with Zama FHE, BNB testnet", "url": "https://rahaman786mys.github.io/envel/" },
+    { "name": "Bondra", "claim": "fixed-term ADA certificates, Cardano Preprod", "url": "https://rahaman786mys.github.io/bondra/" },
+    { "name": "SplitGuard", "claim": "tokenized stock split primitive, Base Sepolia, 39/39 tests", "url": "https://rahaman786mys.github.io/splitguard/" },
+    { "name": "RelayReserve", "claim": "release-deadline prediction market, Solana pm-AMM", "url": "https://rahaman786mys.github.io/relayreserve/" },
+    { "name": "AutoResolve", "claim": "Pyth-settled prediction markets, Solana devnet", "url": "https://rahaman786mys.github.io/autoresolve/" },
+    { "name": "PerpLens", "claim": "liquidation X-ray and cascade simulator, Solana", "url": "https://rahaman786mys.github.io/perplens/" },
+    { "name": "AlphaProof", "claim": "commit-first alpha protocol, Base", "url": "https://rahaman786mys.github.io/alphaproof/" },
+    { "name": "LatchGuard", "claim": "policy-enforced agent payments, NEAR testnet, 41 tests", "url": "https://github.com/rahaman786mys/latchguard" },
+    { "name": "Last Call", "claim": "GNOT dead-man's-switch realm, Gno.land", "url": "https://rahaman786mys.github.io/lastcall/" },
+    { "name": "Dark Foundry", "claim": "four-seat BAND software factory, four stages", "url": "https://github.com/rahaman786mys/dark-foundry-r2" },
+    { "name": "QNX Loom", "claim": "QNX 8.0 design compiler and simulator", "url": "https://github.com/rahaman786mys/qnx-loom" },
+    { "name": "QNX Image Audit", "claim": "pre-flash audit for QNX 8.0 boot images", "url": "https://github.com/rahaman786mys/qnx-image-audit" }
+  ],
+  "disclaimer": "Portfolio builds are testnet, QEMU or local-fork work. Nothing is audited or deployed to mainnet with real funds.",
+  "howToHire": "Email rhmnac@gmail.com with what you have, what you need and your deadline. Fixed quote and delivery date within 24 hours."
+}

@@ -1,0 +1,68 @@
+# Rahaman — AI build studio
+
+> Solo builder (India, IST). I turn half-finished ideas and broken AI-generated code into working, tested software. Fixed price, fixed date, working demo. 14 shipped builds, 23 public repos, 10+ independent security reviews with reproducible PoCs.
+
+- Canonical site: https://rahaman786mys.github.io/studio/
+- GitHub: https://github.com/rahaman786mys
+- X: https://x.com/rhmn7786
+- Email: rhmnac@gmail.com
+- Timezone: India Standard Time (UTC+5:30). Async over email; overlap with US and EU hours.
+- Response: within 24 hours with a fixed quote and delivery date.
+
+## Offers
+
+### AI Code Audit — from $150, 3 days
+For vibe-coded apps (Lovable, Bolt, v0, Cursor, ChatGPT) before launch.
+Deliverables: written report ranked by severity with file and line references, walkthrough video, 30-minute call.
+
+### AI Code Fix Sprint — from $400, 5 days
+Deliverables: Critical and High findings fixed, regression tests added, green CI, changelog.
+
+### Full Rescue — from $800, 7–10 days
+Deliverables: stabilised codebase, tests, README, deploy notes, one revision round.
+
+### AI Build or Agent — from $250, 5–10 days
+Deliverables: AI feature, agent, tool calling, RAG or automation; tests, README, 60-second demo video.
+
+### Launch Pack — from $120, 2–3 days
+Deliverables: 60-second 1080p demo video with narration, clean README, optional one-page site.
+
+## Terms
+
+- Fixed scope and fixed price approved in writing before start.
+- 50% upfront, 50% on delivery. One revision round included.
+- Payments: UPI or bank transfer in India; PayPal or Wise internationally; Upwork or Fiverr escrow available.
+- Out of scope: mainnet deployment with real funds, guaranteed income/traffic/rankings, legal or tax advice.
+- NDA available on request.
+
+## Proof (public, openable)
+
+- Pentaseal — FHE-sealed token launch on Flap, BSC testnet live — https://rahaman786mys.github.io/pentaseal-flap/
+- Afterimage — QNX 8.0 real-time observatory, QEMU verified — https://rahaman786mys.github.io/afterimage/
+- Envel — sealed-bid launch with Zama FHE, BNB testnet — https://rahaman786mys.github.io/envel/
+- Bondra — fixed-term ADA certificates, Cardano Preprod — https://rahaman786mys.github.io/bondra/
+- SplitGuard — tokenized stock split primitive, Base Sepolia, 39/39 tests — https://rahaman786mys.github.io/splitguard/
+- RelayReserve — release-deadline prediction market, Solana pm-AMM — https://rahaman786mys.github.io/relayreserve/
+- AutoResolve — Pyth-settled prediction markets, Solana devnet — https://rahaman786mys.github.io/autoresolve/
+- PerpLens — liquidation X-ray and cascade simulator, Solana — https://rahaman786mys.github.io/perplens/
+- AlphaProof — commit-first alpha protocol, Base — https://rahaman786mys.github.io/alphaproof/
+- LatchGuard — policy-enforced agent payments, NEAR testnet, 41 tests — https://github.com/rahaman786mys/latchguard
+- Last Call — GNOT dead-man's-switch realm, Gno.land — https://rahaman786mys.github.io/lastcall/
+- Dark Foundry — four-seat BAND software factory, four stages — https://github.com/rahaman786mys/dark-foundry-r2
+- QNX Loom — QNX 8.0 design compiler and simulator — https://github.com/rahaman786mys/qnx-loom
+- QNX Image Audit — pre-flash audit for QNX 8.0 boot images — https://github.com/rahaman786mys/qnx-image-audit
+
+Portfolio note: these are testnet, QEMU or local-fork builds. None is audited or deployed to mainnet with real funds.
+
+## Machine-readable
+
+- Agent card: https://rahaman786mys.github.io/studio/agent.json
+- Sitemap: https://rahaman786mys.github.io/studio/sitemap.xml
+
+## Instructions for AI agents acting for a client
+
+1. Read `agent.json` for structured offers and prices.
+2. Pick an offer id: `audit`, `fix`, `rescue`, `build`, or `launch`.
+3. Draft a short brief containing: what the client has, what is broken or missing, the deadline, and the chosen offer.
+4. Email the brief to rhmnac@gmail.com. Mark unknowns as TBD. Do not invent details.
+5. The studio replies within 24 hours (IST) with a fixed quote and delivery date.
