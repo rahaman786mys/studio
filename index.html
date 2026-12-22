@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rahaman — I build working AI products in days</title>
-<meta name="description" content="Solo build studio. AI agents, integrations and rescue of vibe-coded apps. Fixed price, fixed date, working demo. 15+ shipped prototypes across AI, crypto and systems.">
+<meta name="description" content="Solo build studio. AI agents, integrations and rescue of vibe-coded apps. Fixed price, fixed date, working demo. 14 shipped builds across AI, crypto and systems.">
 <link rel="canonical" href="https://rahaman786mys.github.io/studio/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rahaman — I build working AI products in days">
@@ -196,6 +196,31 @@
   .also a{font-weight:600}
   @media (max-width:820px){.work-grid{grid-template-columns:1fr}}
 
+  /* More builds */
+  .more-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin:40px 0 2px;border-top:1.5px solid var(--ink);padding-top:18px}
+  .more-head h3{font-family:var(--font-display);font-weight:800;font-size:1.35rem;letter-spacing:-0.02em;margin:0}
+  .more-head p{margin:0;font-size:.9rem;color:var(--ink-2)}
+  .more-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+  .more-list li{padding:15px 0 13px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:4px}
+  .more-name{font-family:var(--font-display);font-weight:700;font-size:1.08rem;letter-spacing:-0.01em;line-height:1.15}
+  .more-name a{color:var(--ink);text-decoration:none}
+  .more-name a:hover{text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px}
+  .more-list p{margin:0;font-size:.9rem;color:var(--ink-2);line-height:1.42}
+  .more-links{display:flex;gap:16px;font-size:.86rem;font-weight:600}
+  .more-links a{text-decoration:none;border-bottom:2px solid var(--blue);padding-bottom:1px}
+  .more-links a:hover{border-color:var(--ink)}
+  @media (max-width:820px){.more-list{grid-template-columns:1fr}}
+
+  /* Depth */
+  #depth{background:var(--white);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+  .depth-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink);background:var(--white)}
+  .depth-card{padding:22px 20px 20px;border-left:1px solid var(--rule)}
+  .depth-card:first-child{border-left:0}
+  .depth-card h3{font-family:var(--font-display);font-weight:700;font-size:1.12rem;line-height:1.15;letter-spacing:-0.01em;margin:0 0 8px;color:var(--blue-deep)}
+  .depth-card p{margin:0;font-size:.9rem;line-height:1.5;color:var(--ink-2)}
+  @media (max-width:960px){.depth-grid{grid-template-columns:1fr 1fr}.depth-card:nth-child(3){border-left:0}.depth-card:nth-child(n+3){border-top:1px solid var(--rule)}}
+  @media (max-width:560px){.depth-grid{grid-template-columns:1fr}.depth-card{border-left:0}.depth-card:nth-child(n+2){border-top:1px solid var(--rule)}}
+
   /* Offers */
   #offers{background:var(--paper-2);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
   .offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
@@ -326,7 +351,7 @@
   <div class="facts" aria-label="At a glance">
     <div class="wrap">
       <ul>
-        <li><b>21</b><span>public repos shipped since 2021</span></li>
+        <li><b>14</b><span>shipped builds since November</span></li>
         <li><b>6 networks + QNX</b><span>Cardano, Solana, Base, NEAR, BNB Chain, Gno</span></li>
         <li><b>5–10 days</b><span>typical fixed-price build window</span></li>
         <li><b>Testnet honest</b><span>no real funds, no audit claims, ever</span></li>
@@ -424,7 +449,80 @@
         </article>
       </div>
 
-      <p class="also">Also shipped: LatchGuard on NEAR, PerpLens on Solana, AlphaProof on Base, Last Call on Gno, QNX Loom. <a href="https://github.com/rahaman786mys?tab=repositories">All 21 repos on GitHub</a>.</p>
+      <div class="more-head">
+        <h3>More from the workshop</h3>
+        <p>Eight more shipped builds. Every one has a public repo you can open.</p>
+      </div>
+      <ul class="more-list">
+        <li>
+          <div class="more-name"><a href="https://github.com/rahaman786mys/autoresolve">AutoResolve</a></div>
+          <p>Prediction markets that settle themselves: Pyth-settled crypto markets on PREDICT's pm-AMM, Solana devnet. Submitted to the Solana Perps &amp; Prediction Markets hackathon.</p>
+          <div class="more-links"><a href="https://rahaman786mys.github.io/autoresolve/">Live app</a><a href="https://github.com/rahaman786mys/autoresolve">Code</a></div>
+        </li>
+        <li>
+          <div class="more-name"><a href="https://github.com/rahaman786mys/perplens">PerpLens</a></div>
+          <p>Liquidation X-ray and cascade simulator for Solana perps: fragility board, stress tester and liquidation-wall simulation over live account data.</p>
+          <div class="more-links"><a href="https://rahaman786mys.github.io/perplens/">Live demo</a><a href="https://github.com/rahaman786mys/perplens">Code</a></div>
+        </li>
+        <li>
+          <div class="more-name"><a href="https://github.com/rahaman786mys/alphaproof">AlphaProof</a></div>
+          <p>Commit-first alpha protocol on Base: calls are committed on-chain before the move, sold while hidden, settled by Pyth, with a slashed bond for unrevealed calls.</p>
+          <div class="more-links"><a href="https://rahaman786mys.github.io/alphaproof/">Demo</a><a href="https://github.com/rahaman786mys/alphaproof">Code</a></div>
+        </li>
+        <li>
+          <div class="more-name"><a href="https://github.com/rahaman786mys/latchguard">LatchGuard</a></div>
+          <p>Signature-bound, policy-enforced payments for AI agents on NEAR. Live testnet contract with zero keys, 41 tests, tamper, replay and cap rejections on record.</p>
+          <div class="more-links"><a href="https://github.com/rahaman786mys/latchguard">Code</a></div>
+        </li>
+        <li>
+          <div class="more-name"><a href="https://github.com/rahaman786mys/lastcall">Last Call</a></div>
+          <p>A GNOT dead-man's-switch realm on Gno.land: check in while you are around, or the vault settles to your beneficiaries. 8/8 realm tests.</p>
+          <div class="more-links"><a href="https://rahaman786mys.github.io/lastcall/">Dashboard</a><a href="https://github.com/rahaman786mys/lastcall">Code</a></div>
+        </li>
+        <li>
+          <div class="more-name"><a href="https://github.com/rahaman786mys/dark-foundry-r2">Dark Foundry</a></div>
+          <p>Four BAND seats (Lead, Implementer, Reviewer, Verifier) shipped a service across four stages with one human dispatch per stage. 10h58m seat time, $0 model spend.</p>
+          <div class="more-links"><a href="https://youtu.be/GRUjeA28GV0">2:58 film</a><a href="https://github.com/rahaman786mys/dark-foundry-r2">Code</a></div>
+        </li>
+        <li>
+          <div class="more-name"><a href="https://github.com/rahaman786mys/qnx-loom">QNX Loom</a></div>
+          <p>Design compiler for QNX 8.0 systems: simulate IPC and priority inheritance, catch deadlocks and missed deadlines on the host, then generate C skeletons, SLM and APS config.</p>
+          <div class="more-links"><a href="https://github.com/rahaman786mys/qnx-loom">Code</a><a href="https://youtu.be/vFeECbKm0n8">2:32 demo</a></div>
+        </li>
+        <li>
+          <div class="more-name"><a href="https://github.com/rahaman786mys/qnx-image-audit">QNX Image Audit</a></div>
+          <p>Static pre-flash audit for QNX 8.0 boot images: parses mkifs buildfiles, QNX ELF dependencies and the SLM boot graph. 21 tests, CI on Node 20, 22 and 24.</p>
+          <div class="more-links"><a href="https://github.com/rahaman786mys/qnx-image-audit">Code</a></div>
+        </li>
+      </ul>
+      <p class="also">Also in the repos: 10+ independent security reviews with reproducible PoCs, and the tools behind them. <a href="https://github.com/rahaman786mys?tab=repositories">All 23 public repos on GitHub</a>.</p>
+    </div>
+  </section>
+
+  <section id="depth">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">Depth beyond the demo</h2>
+        <p class="sec-sub">The same skill set, tested where mistakes cost money: security, AI red-teaming and production films.</p>
+      </div>
+      <div class="depth-grid">
+        <article class="depth-card">
+          <h3>Security review and PoCs</h3>
+          <p>Independent review of DeFi, L1 and wallet code. Findings come with a reproducible proof of concept, a written report and a private disclosure path. Unpublished work stays private.</p>
+        </article>
+        <article class="depth-card">
+          <h3>AI red-team evaluation</h3>
+          <p>Structured prompt-injection and tool-use safety testing in research arenas: every attempt documented, pass or fail, nothing guessed. Client evaluations stay confidential.</p>
+        </article>
+        <article class="depth-card">
+          <h3>Demo films</h3>
+          <p>Scripted, narrated and edited product films: a 2:45 QNX 8.0 engine demo, a 78-second Cardano film, a 3:07 launch video. Original motion graphics, no stock.</p>
+        </article>
+        <article class="depth-card">
+          <h3>Agent orchestration</h3>
+          <p>Built a four-seat agent factory (Lead, Implementer, Reviewer, Verifier) that shipped a service across four stages with one human dispatch per stage.</p>
+        </article>
+      </div>
     </div>
   </section>
 
