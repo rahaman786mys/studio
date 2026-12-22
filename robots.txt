@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rahaman786mys.github.io/studio/sitemap.xml
