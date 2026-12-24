@@ -129,9 +129,9 @@
               </div>
               <span class="status" data-s>checking</span>
             </li>
-            <li data-proof="github">
+            <li data-proof="afterimage">
               <div>
-                <div class="proof-name">GitHub</div>
+                <div class="proof-name">Afterimage</div>
                 <div class="proof-detail" data-v>reading GitHub</div>
               </div>
               <span class="status" data-s>checking</span>
@@ -155,9 +155,35 @@
         <li><b>Testnet honest</b><span>no real funds, no audit claims, ever</span></li>
       </ul>
     </div>
+    <div class="ticker" aria-label="Contract and chain identifiers">
+    <div class="ticker-track">
+        <div class="ticker-group">
+          <span><b>Launcher</b>0x072593DFD5C17F29fc41b2534d94d18f919aad48</span>
+          <span><b>PSEAL</b>0xA85Ff926c152383C344e5eD0Cf6b961da4437777</span>
+          <span><b>Flap pool</b>0x5a1e6C19484Ca059e561400558897Fa69cddA1e4</span>
+          <span><b>Chain</b>BSC testnet 97</span>
+          <span><b>Chain</b>Base Sepolia 84532</span>
+          <span><b>NEAR</b>latchguard-v4-ba2dcd.testnet</span>
+          <span><b>Solana</b>GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y</span>
+          <span><b>QNX</b>8.0.6 x86_64 / QEMU 11.1.0</span>
+          <span><b>Cardano</b>addr_test1wzpa4p59qf8dz7jq7r3m0g8mjzv5d40u87hdmwvss2mg8ccjez950</span>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <span><b>Launcher</b>0x072593DFD5C17F29fc41b2534d94d18f919aad48</span>
+          <span><b>PSEAL</b>0xA85Ff926c152383C344e5eD0Cf6b961da4437777</span>
+          <span><b>Flap pool</b>0x5a1e6C19484Ca059e561400558897Fa69cddA1e4</span>
+          <span><b>Chain</b>BSC testnet 97</span>
+          <span><b>Chain</b>Base Sepolia 84532</span>
+          <span><b>NEAR</b>latchguard-v4-ba2dcd.testnet</span>
+          <span><b>Solana</b>GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y</span>
+          <span><b>QNX</b>8.0.6 x86_64 / QEMU 11.1.0</span>
+          <span><b>Cardano</b>addr_test1wzpa4p59qf8dz7jq7r3m0g8mjzv5d40u87hdmwvss2mg8ccjez950</span>
+        </div>
+    </div>
+  </div>
   </div>
 
-  <section class="section" id="work">
+    <section class="section" id="work">
     <div class="container">
       <div class="section-head">
         <h2>Selected work, all 14 builds</h2>
@@ -723,6 +749,21 @@
     }
     function fmt(n){ return Number(n).toLocaleString('en-US'); }
 
+    function unghRepo(name){
+      return fetch('https://ungh.cc/repos/rahaman786mys/' + name).then(function(r){
+        if(!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      }).then(function(j){
+        if(!j || !j.repo) throw new Error('missing repo');
+        return j.repo;
+      });
+    }
+    function pushedLabel(iso){
+      var d = new Date(iso);
+      var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      return 'GitHub repo live, pushed ' + d.getUTCDate() + ' ' + months[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+    }
+
     var CHECKS = {
       pentaseal: function(){
         return Promise.all([
@@ -766,16 +807,10 @@
         });
       },
       darkfoundry: function(){
-        return fetch('https://api.github.com/repos/rahaman786mys/dark-foundry-r2').then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(function(j){
-          var d = new Date(j.pushed_at);
-          var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-          return 'GitHub repo live, pushed ' + d.getUTCDate() + ' ' + months[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
-        });
+        return unghRepo('dark-foundry-r2').then(function(repo){ return pushedLabel(repo.pushedAt); });
       },
-      github: function(){
-        return fetch('https://api.github.com/users/rahaman786mys').then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(function(j){
-          return fmt(j.public_repos) + ' public repos live';
-        });
+      afterimage: function(){
+        return unghRepo('afterimage').then(function(repo){ return pushedLabel(repo.pushedAt); });
       }
     };
 
@@ -791,7 +826,7 @@
       busy = true;
       if(refreshBtn) refreshBtn.disabled = true;
       if(statusEl) statusEl.textContent = 'checking on chain';
-      rows.forEach(function(row){ paint(row, '', 'checking', 'reading chain'); });
+      rows.forEach(function(row){ row.classList.remove('is-fresh'); paint(row, '', 'checking', 'reading chain'); });
       var ok = 0;
       var jobs = rows.map(function(row){
         var key = row.getAttribute('data-proof');
@@ -800,6 +835,8 @@
         return withTimeout(fn(), 9000).then(function(detail){
           ok++;
           paint(row, 'ok', 'verified', detail);
+          void row.offsetWidth;
+          row.classList.add('is-fresh');
         }).catch(function(){
           paint(row, 'err', 'offline', 'live read unavailable, proof link is in the ledger below');
         });
@@ -836,23 +873,44 @@
     var money = function(n){ return '$' + Number(n).toLocaleString('en-US'); };
     var bids = [], won = [], clear = 0, ran = false, timer = null;
 
+    function cardState(i){
+      var isWin = ran && won.indexOf(i) >= 0;
+      return {
+        cls: 'bid' + (i === YOU ? ' is-you' : '') + (ran ? (isWin ? ' is-win' : ' is-out') : ''),
+        state: ran ? (isWin ? 'winner' : 'outbid') : 'sealed',
+        fig: (ran && i === YOU) ? money(bids[i]) : '\u2022\u2022\u2022\u2022'
+      };
+    }
+    function fillFace(card, i){
+      var st = cardState(i);
+      var s1 = card.querySelector('.bid-state');
+      var s2 = card.querySelector('.bid-fig');
+      if(s1) s1.textContent = st.state;
+      if(s2) s2.textContent = st.fig;
+    }
     function render(){
       cardsEl.textContent = '';
       bids.forEach(function(bid, i){
         var c = document.createElement('div');
-        c.className = 'bid' + (i === YOU ? ' is-you' : '');
-        if(ran){ c.className += won.indexOf(i) >= 0 ? ' is-win' : ' is-out'; }
+        c.className = cardState(i).cls;
+        var f = document.createElement('div'); f.className = 'bid-face';
         var head = document.createElement('div'); head.className = 'bid-top';
-        var num = document.createElement('span'); num.textContent = '#' + (i + 1);
-        head.appendChild(num);
+        var num = document.createElement('span'); num.textContent = '#' + (i + 1); head.appendChild(num);
         if(i === YOU){ var em = document.createElement('em'); em.textContent = 'you'; head.appendChild(em); }
         var st = document.createElement('div'); st.className = 'bid-state';
-        st.textContent = ran ? (won.indexOf(i) >= 0 ? 'winner' : 'outbid') : 'sealed';
         var val = document.createElement('div'); val.className = 'bid-fig';
-        val.textContent = (ran && i === YOU) ? money(bid) : '••••';
-        c.appendChild(head); c.appendChild(st); c.appendChild(val);
+        f.appendChild(head); f.appendChild(st); f.appendChild(val);
+        c.appendChild(f);
+        fillFace(c, i);
         cardsEl.appendChild(c);
       });
+    }
+    function paintRun(){
+      var cards = cardsEl.querySelectorAll('.bid');
+      for(var i = 0; i < cards.length; i++){
+        cards[i].className = cardState(i).cls;
+        fillFace(cards[i], i);
+      }
     }
     function placeholder(text){
       resultEl.textContent = '';
@@ -904,16 +962,32 @@
       bids[YOU] = Number(slider.value);
       runBtn.disabled = true;
       placeholder('Encrypting 8 bids');
+      var finish = function(){ showResult(); runBtn.disabled = false; };
       var go = function(){
-        ran = true; compute(); render(); showResult(); runBtn.disabled = false;
+        ran = true; compute();
+        if(reduce){ paintRun(); finish(); return; }
+        var cards = cardsEl.querySelectorAll('.bid');
+        for(var k = 0; k < cards.length; k++) cards[k].classList.add('is-turning');
+        timer = setTimeout(function(){
+          if(!ran) return;
+          paintRun();
+          timer = setTimeout(function(){
+            if(!ran) return;
+            var els = cardsEl.querySelectorAll('.bid');
+            for(var j = 0; j < els.length; j++) els[j].classList.remove('is-turning');
+            finish();
+          }, 210);
+        }, 210);
       };
       if(reduce) go(); else timer = setTimeout(go, 520);
     }
     slider.addEventListener('input', function(){
       out.textContent = money(slider.value);
       bids[YOU] = Number(slider.value);
-      if(ran){
+      if(ran || timer){
+        if(timer){ clearTimeout(timer); timer = null; }
         ran = false; won = []; clear = 0;
+        runBtn.disabled = false;
         render();
         placeholder('Bid changed. Run the round again.');
       }
@@ -1108,7 +1182,7 @@
     update();
   })();
 
-  /* ASCII field: raw bids on the left resolve into a clean lattice on the right */
+  /* ASCII field: a 3D terrain of glyphs. Raw waves on the left resolve to a flat lattice on the right. */
   (function(){
     var canvas = document.getElementById('field-canvas');
     if(!canvas) return;
@@ -1116,27 +1190,18 @@
     var ctx = canvas.getContext('2d');
     if(!ctx) return;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var cw = 8, ch = 16;
     var ramp = ' .:-=+*#%@';
-    var cols = 0, rows = 0, cwPx = 0, chPx = 0, dpr = 1;
-    var glyphs = [], pointer = { x: -1, y: -1, on: false };
-    var raf = 0, running = false, visible = true, lastDraw = 0;
+    var cwPx = 0, chPx = 0, dpr = 1;
+    var pointer = { x: 0, y: 0, on: false, nx: 0, ny: 0 };
+    var raf = 0, running = false, lastDraw = 0;
+    var palette = { g1: '', g2: '', g3: '', g4: '' };
 
     function token(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
-    var palette = { g1: '', g2: '', g3: '', g4: '' };
     function readPalette(){
       palette.g1 = token('--color-glyph-1');
       palette.g2 = token('--color-glyph-2');
       palette.g3 = token('--color-glyph-3');
       palette.g4 = token('--color-accent-deep');
-    }
-    function hash(x, y, t){
-      var n = Math.sin(x * 127.1 + y * 311.7 + t * 12.9898) * 43758.5453;
-      return n - Math.floor(n);
-    }
-    function smooth(a, b, v){
-      var x = Math.max(0, Math.min(1, (v - a) / (b - a)));
-      return x * x * (3 - 2 * x);
     }
     function resize(){
       var rect = hero.getBoundingClientRect();
@@ -1145,42 +1210,74 @@
       dpr = Math.min(2, window.devicePixelRatio || 1);
       canvas.width = Math.round(cwPx * dpr);
       canvas.height = Math.round(chPx * dpr);
-      cols = Math.ceil(cwPx / cw);
-      rows = Math.ceil(chPx / ch);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      glyphs = new Array(cols * rows);
-      for(var i = 0; i < glyphs.length; i++) glyphs[i] = 0;
+    }
+    function smooth(a, b, v){
+      var x = Math.max(0, Math.min(1, (v - a) / (b - a)));
+      return x * x * (3 - 2 * x);
+    }
+    function hash(x, y, t){
+      var n = Math.sin(x * 127.1 + y * 311.7 + t * 12.9898) * 43758.5453;
+      return n - Math.floor(n);
     }
     function draw(ts){
-      var t = Math.floor(ts / 1600);
+      var t = ts / 1000;
       ctx.clearRect(0, 0, cwPx, chPx);
-      ctx.font = '400 12px "JetBrains Mono", ui-monospace, monospace';
-      ctx.textBaseline = 'top';
-      var fill = '';
-      for(var y = 0; y < rows; y++){
-        for(var x = 0; x < cols; x++){
-          var xn = (x + 0.5) / cols, yn = (y + 0.5) / rows;
-          var d;
-          if(xn < 0.55){
-            d = Math.pow(hash(x, y, t), 1.7) * 0.8 * smooth(0.12, 0.55, xn);
-          } else {
-            var m = smooth(0.55, 1, xn);
-            var v = hash(x, y, t);
-            var lattice = ((x + y * 2) % 7 === 0) ? 0.62 : 0.06;
-            d = (v > 0.7 ? lattice : lattice * 0.45 + Math.max(0, v - 0.55) * 0.2) * (0.5 + 0.5 * m);
-          }
+      var W = cwPx, H = chPx;
+      var small = W < 600;
+      var NX = small ? 46 : 78, NZ = small ? 20 : 30;
+      var S = Math.min(W, H * 1.55, 1200);
+      var F = S * 0.62;
+      var cx = W * 0.5, cy = H * 0.47;
+      var yaw = Math.sin(t * 0.17) * 0.09 + pointer.nx * 0.2 + (window.scrollY || 0) * 0.0003;
+      var pitch = 0.56 + pointer.ny * 0.05;
+      var sinP = Math.sin(pitch), cosP = Math.cos(pitch);
+      var camH = 0.74;
+      var cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+      var px = pointer.x, py = pointer.y;
+      var lastFont = '', lastFill = '';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for(var iz = NZ - 1; iz >= 0; iz--){
+        var w = iz / (NZ - 1);
+        var z0 = 0.62 + w * 1.55;
+        for(var ix = 0; ix < NX; ix++){
+          var u = (ix / (NX - 1)) * 3.0 - 1.5;
+          var env = smooth(-0.5, 0.45, u);
+          var amp = 0.38 * (1 - env * 0.93);
+          var wave = Math.sin(u * 3.1 + t * 1.15) * 0.46
+                   + Math.sin(w * 5.8 - t * 0.82 + u * 1.9) * 0.32
+                   + Math.sin((u + w * 1.5) * 2.25 + t * 0.55) * 0.22;
+          var h = wave * amp + (1 - env) * (hash(ix, iz, Math.floor(t)) - 0.5) * 0.05;
+          var xr = u * cosY - z0 * sinY;
+          var zr = u * sinY + z0 * cosY;
+          var yT = h - camH;
+          var fwd = -yT * sinP + zr * cosP;
+          if(fwd < 0.28) continue;
+          var up = yT * cosP + zr * sinP;
+          var persp = F / fwd;
+          var sx = cx + xr * persp;
+          var sy = cy - up * persp;
+          if(sx < -30 || sx > W + 30 || sy < -30 || sy > H + 30) continue;
+          var lens = 0;
           if(pointer.on){
-            var dx = (x + 0.5) * cw - pointer.x, dy = (y + 0.5) * ch - pointer.y;
-            var dist = Math.sqrt(dx * dx + dy * dy);
-            d += 0.42 * Math.max(0, 1 - dist / 96);
+            var dx = sx - px, dy = sy - py;
+            var d = Math.sqrt(dx * dx + dy * dy);
+            if(d < 150) lens = 1 - d / 150;
           }
-          if(d < 0.07) continue;
-          var rampIndex = Math.min(ramp.length - 1, Math.floor(d * (ramp.length - 1)));
-          var chr = ramp.charAt(rampIndex);
-          if(chr === ' ') continue;
-          var color = d < 0.22 ? palette.g1 : d < 0.42 ? palette.g2 : d < 0.62 ? palette.g3 : palette.g4;
-          if(color !== fill){ fill = color; ctx.fillStyle = color; }
-          ctx.fillText(chr, x * cw, y * ch + 1);
+          var dens = ((h + 0.38) / 0.76) * 0.92 + (1 - w) * 0.2 + lens * 0.7 - w * 0.05;
+          var tzX = 1 - smooth(W * 0.4, W * 0.52, sx);
+          var tzY = smooth(H * 0.2, H * 0.3, sy) * (1 - smooth(H * 0.68, H * 0.8, sy));
+          dens *= 1 - 0.84 * tzX * tzY;
+          if(dens < 0.11) continue;
+          if(dens > 1) dens = 1;
+          var ch = ramp.charAt(Math.max(1, Math.min(ramp.length - 1, Math.floor(dens * ramp.length))));
+          if(ch === ' ') continue;
+          var col = dens < 0.25 ? palette.g1 : dens < 0.43 ? palette.g2 : dens < 0.6 ? palette.g3 : palette.g4;
+          var fsBucket = persp > 620 ? 16 : persp > 430 ? 13 : 11;
+          if(fsBucket !== lastFont){ lastFont = fsBucket; ctx.font = '400 ' + fsBucket + 'px "JetBrains Mono", ui-monospace, monospace'; }
+          if(col !== lastFill){ lastFill = col; ctx.fillStyle = col; }
+          ctx.fillText(ch, sx, sy - lens * 14);
         }
       }
     }
@@ -1202,23 +1299,19 @@
     readPalette();
     resize();
     if(reduce) draw(0); else start();
-    window.addEventListener('studio:mode', function(){
-      readPalette();
-      if(reduce) draw(0);
-    });
-    window.addEventListener('resize', function(){
-      resize();
-      if(reduce) draw(0);
-    });
+    window.addEventListener('resize', function(){ resize(); if(reduce) draw(0); });
+    window.addEventListener('studio:mode', function(){ readPalette(); if(reduce) draw(0); });
     hero.addEventListener('pointermove', function(e){
       var rect = canvas.getBoundingClientRect();
       pointer.x = e.clientX - rect.left; pointer.y = e.clientY - rect.top; pointer.on = true;
+      pointer.nx = (pointer.x / cwPx) * 2 - 1;
+      pointer.ny = (pointer.y / chPx) * 2 - 1;
     });
-    hero.addEventListener('pointerleave', function(){ pointer.on = false; });
+    hero.addEventListener('pointerleave', function(){ pointer.on = false; pointer.nx = 0; pointer.ny = 0; });
     if('IntersectionObserver' in window){
       var io = new IntersectionObserver(function(entries){
-        visible = entries[0].isIntersecting;
-        if(visible && !reduce) start(); else stop();
+        var vis = entries[0].isIntersecting;
+        if(vis && !reduce) start(); else stop();
       });
       io.observe(hero);
     }
