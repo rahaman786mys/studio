@@ -197,7 +197,7 @@ body { background: var(--color-paper); color: var(--color-ink); font-family: var
 @media (max-width: 60rem) { .figure-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- offers ---------- */
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); align-items: stretch; }
+.plans { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.12fr) minmax(0, 0.88fr); gap: var(--gap-columns); align-items: stretch; }
 .plan { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); background: var(--color-paper); }
 @supports (corner-shape: bevel) {
   .plan { border-radius: var(--cut-l) 4px var(--cut-l) 4px; corner-shape: bevel round bevel round; }
@@ -360,3 +360,72 @@ body { background: var(--color-paper); color: var(--color-ink); font-family: var
 .proof-list li:nth-child(5) { --i: 4; }
 .proof-list li:nth-child(6) { --i: 5; }
 .proof-list li:nth-child(7) { --i: 6; }
+
+/* ---------- motion and 3D layer ---------- */
+.scroll-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--color-accent); transform: scaleX(var(--scroll-p, 0)); transform-origin: 0 50%; pointer-events: none; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .scroll-progress { display: none; } }
+
+.hero h1, .section-head h2, .contact h2 { perspective: 900px; }
+.kin-word { display: inline-block; transform-origin: 50% 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+/* pointer driven 3D tilt on panels (fine pointers only; flat until pointer arrives) */
+.tilt { transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), border-color 200ms var(--ease-out); }
+.tilt.is-tilting { transition-duration: 40ms; transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); }
+.plan.tilt:hover { border-color: var(--color-accent); }
+.plan--pick.tilt:hover { border-color: var(--color-accent); }
+.proof.tilt.is-tilting { box-shadow: var(--shadow-lift); }
+.brief-out.tilt.is-tilting, .demo-controls.tilt.is-tilting { box-shadow: var(--shadow-lift); }
+
+/* sealed round: 3D chamber canvas behind the graphite band */
+.dark { position: relative; overflow: hidden; isolation: isolate; }
+#chamber-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.dark > .container { position: relative; z-index: 1; }
+
+/* sealed round cards: 3D pop on settle, scan sweep while encrypting */
+.bids { position: relative; }
+.bid-face { transition: transform 320ms var(--ease-out), opacity 280ms var(--ease-out), background-color 220ms var(--ease-out), border-color 220ms var(--ease-out); }
+.bid.is-win .bid-face { transform: translateZ(30px) translateY(-4px); box-shadow: var(--shadow-lift); }
+.bid.is-out .bid-face { transform: translateZ(-16px) scale(0.97); }
+.bids::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--color-accent-2); opacity: 0; pointer-events: none; z-index: 2; transform: translateY(0); }
+.bids.is-scanning::after { animation: scan-sweep 520ms var(--ease-in-out) both; }
+@keyframes scan-sweep { 0% { transform: translateY(0); opacity: 0.9; } 100% { transform: translateY(var(--scan-h, 236px)); opacity: 0; } }
+
+/* result: rank chart + stamped seal */
+.demo-result { position: relative; }
+.res-body { min-width: 0; }
+.rank-chart { position: relative; display: flex; align-items: flex-end; gap: var(--space-2xs); height: 88px; margin: 0 0 var(--space-md); border-bottom: var(--rule-hair) solid var(--color-graphite-line-strong); }
+.rank-bar { flex: 1 1 0; min-width: 0; height: var(--h, 20%); border-radius: 2px 2px 0 0; background: var(--color-graphite-line-strong); transform-origin: 50% 100%; animation: bar-rise 560ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 45ms); }
+.rank-bar.is-win { background: var(--color-accent-2); }
+.rank-bar.is-you { background: var(--color-accent); }
+.rank-clear { position: absolute; left: 0; right: 0; bottom: var(--h, 50%); border-top: 1px dashed var(--color-graphite-muted); opacity: 0.6; pointer-events: none; }
+.rank-clear span { position: absolute; right: 0; top: -1.35em; font-family: var(--font-outlier); font-size: var(--text-xs); color: var(--color-graphite-muted); }
+@keyframes bar-rise { from { transform: scaleY(0); opacity: 0.4; } to { transform: scaleY(1); opacity: 1; } }
+.seal-stamp { position: absolute; right: 0; top: 0; width: 118px; height: 118px; color: var(--color-accent-2); pointer-events: none; animation: stamp-in 560ms var(--ease-out) 240ms both; }
+.seal-stamp svg { width: 100%; height: 100%; }
+.seal-stamp text { font-family: var(--font-body); font-weight: 500; font-size: 10px; letter-spacing: 0; fill: currentColor; }
+@keyframes stamp-in { from { opacity: 0; transform: scale(1.45) rotate(-20deg); } to { opacity: 1; transform: scale(1) rotate(-8deg); } }
+@media (min-width: 48rem) { .res-body { padding-right: 140px; } }
+@media (max-width: 47.99rem) {
+  .seal-stamp { position: static; width: 104px; height: 104px; margin: var(--space-md) 0 0 auto; }
+}
+
+/* offers: blueprint glyphs per plan */
+.plan-glyph { color: var(--color-accent-deep); margin-bottom: calc(var(--space-xs) * -1); }
+.plan-glyph svg { width: 100%; max-width: 176px; height: auto; }
+.plan--pick .plan-glyph { color: var(--color-accent); }
+
+/* process: ruled rail with diamond markers */
+.steps { border-top: 0; }
+.step { position: relative; border-top: var(--rule-hair) solid var(--color-ink); }
+.step::before { content: ""; position: absolute; top: -6px; left: 0; width: 10px; height: 10px; border: 2px solid var(--color-accent); background: var(--color-paper); transform: rotate(45deg); }
+
+/* ledger: accent edge on hover (desktop) */
+@media (min-width: 60.01rem) { .builds tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--color-accent); } }
+
+/* contact: rotating seal badge */
+.seal-badge { align-self: flex-end; margin-top: var(--space-xs); color: var(--color-accent-deep); }
+.seal-badge svg { width: 132px; height: 132px; overflow: visible; }
+.seal-badge text { font-family: var(--font-body); font-weight: 500; font-size: 10px; letter-spacing: 0; fill: currentColor; }
+.seal-ring { animation: seal-spin 48s linear infinite; transform-origin: 70px 70px; transform-box: view-box; }
+@keyframes seal-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .seal-ring { animation: none; } }

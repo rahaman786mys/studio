@@ -65,6 +65,7 @@
       <a class="key key--primary key--sm" href="mailto:rhmnac@gmail.com?subject=Project%20inquiry%20-%20AI%20build">Start a project</a>
     </nav>
   </div>
+  <span class="scroll-progress" id="scroll-progress" aria-hidden="true"></span>
 </header>
 
 <main id="main">
@@ -391,6 +392,7 @@
   </section>
 
   <section class="section dark" id="demo">
+    <canvas id="chamber-canvas" aria-hidden="true"></canvas>
     <div class="container">
       <div class="section-head">
         <h2>Run a sealed round.</h2>
@@ -464,6 +466,20 @@
 
       <div class="plans">
         <article class="plan">
+          <div class="plan-glyph" aria-hidden="true">
+          <svg viewBox="0 0 176 64" width="176" height="64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M18 38 L44 25 L70 38 L44 51 Z"/>
+            <path d="M44 25 V10 M18 38 V25 L44 12 L70 25 V38"/>
+            <path d="M96 46 L122 33 L148 46 L122 59 Z"/>
+            <path d="M122 33 V16 M96 46 V31 L122 18 L148 31 V46"/>
+            <path d="M70 38 C82 38 84 30 96 31" stroke-dasharray="3 4"/>
+            <circle cx="44" cy="10" r="3.5"/>
+            <circle cx="122" cy="16" r="3.5"/>
+            <circle cx="160" cy="22" r="2.5"/>
+            <path d="M152 22 H164 V40" stroke-dasharray="3 4"/>
+            <circle cx="164" cy="44" r="3.5"/>
+          </svg>
+          </div>
           <div class="plan-top">
             <h3>AI Build or Agent</h3>
           </div>
@@ -481,6 +497,16 @@
         </article>
 
         <article class="plan plan--pick">
+          <div class="plan-glyph" aria-hidden="true">
+          <svg viewBox="0 0 176 64" width="176" height="64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M44 5 L68 17 V39 L44 55 L20 39 V17 Z"/>
+            <path d="M20 17 H68 M20 39 H68 M44 5 V55" opacity=".45"/>
+            <path d="M35 30 L42 37 L55 23" stroke-width="2"/>
+            <path d="M82 22 H128 M82 32 H144 M82 42 H120 M82 52 H134" stroke-dasharray="4 4"/>
+            <path d="M154 12 V52 M146 20 H162 M146 44 H162"/>
+            <circle cx="154" cy="12" r="3"/><circle cx="154" cy="52" r="3"/>
+          </svg>
+          </div>
           <div class="plan-top">
             <h3>AI Code Audit &amp; Rescue</h3>
             <span class="plan-tag">fastest to start</span>
@@ -497,6 +523,17 @@
         </article>
 
         <article class="plan">
+          <div class="plan-glyph" aria-hidden="true">
+          <svg viewBox="0 0 176 64" width="176" height="64" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <ellipse cx="56" cy="34" rx="40" ry="15" transform="rotate(-16 56 34)"/>
+            <ellipse cx="56" cy="34" rx="40" ry="15" transform="rotate(44 56 34)" opacity=".55"/>
+            <path d="M48 24 L69 34 L48 44 Z" fill="currentColor" fill-opacity=".14"/>
+            <circle cx="90" cy="14" r="3.5"/>
+            <path d="M106 20 H162 V50 H106 Z M106 29 H162 M106 41 H162" opacity=".8"/>
+            <path d="M114 35 L121 38.5 L114 42 Z" fill="currentColor" stroke="none"/>
+            <path d="M128 35 H154 M128 41 H146" opacity=".7"/>
+          </svg>
+          </div>
           <div class="plan-top">
             <h3>Launch Pack</h3>
           </div>
@@ -660,6 +697,17 @@
           <div><b>Timezone</b>India (IST, UTC+5:30)</div>
           <div><b>Payment</b>UPI or bank transfer (India), PayPal or Wise (international)</div>
           <div><b>For agents</b><a href="llms.txt">llms.txt</a> and <a href="agent.json">agent.json</a></div>
+          <div class="seal-badge" aria-hidden="true">
+            <svg viewBox="0 0 140 140" width="132" height="132" focusable="false">
+              <defs><path id="seal-arc" d="M70,70 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
+              <g class="seal-ring">
+                <text><textPath href="#seal-arc" startOffset="0">FIXED PRICE / FIXED DATE / WORKING DEMO / TESTNET HONEST / </textPath></text>
+              </g>
+              <circle cx="70" cy="70" r="31" fill="none" stroke="currentColor" stroke-width="1.25"/>
+              <path d="M70 52 L85.6 61 L85.6 79 L70 88 L54.4 79 L54.4 61 Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+              <path d="M63 70 L68 75.5 L77.5 65" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
         </aside>
       </div>
     </div>
@@ -900,6 +948,7 @@
         var st = document.createElement('div'); st.className = 'bid-state';
         var val = document.createElement('div'); val.className = 'bid-fig';
         f.appendChild(head); f.appendChild(st); f.appendChild(val);
+        c.style.setProperty('--i', i);
         c.appendChild(f);
         fillFace(c, i);
         cardsEl.appendChild(c);
@@ -919,6 +968,7 @@
     }
     function fresh(){
       if(timer){ clearTimeout(timer); timer = null; }
+      cardsEl.classList.remove('is-scanning');
       ran = false; won = []; clear = 0;
       bids = [];
       for(var i = 0; i < N; i++){
@@ -933,13 +983,66 @@
       won = order.slice(0, SLOTS);
       clear = bids[order[SLOTS - 1]];
     }
+    function buildChart(){
+      var wrap = document.createElement('div');
+      wrap.className = 'rank-chart';
+      wrap.setAttribute('aria-hidden', 'true');
+      var order = bids.map(function(_, i){ return i; }).sort(function(a, b){ return bids[b] - bids[a] || a - b; });
+      var clearPct = 50;
+      order.forEach(function(idx, k){
+        var pct = Math.max(10, Math.min(100, Math.round(((bids[idx] - 280) / 720) * 100)));
+        if(k === SLOTS - 1) clearPct = pct;
+        var b = document.createElement('span');
+        b.className = 'rank-bar' + (k < SLOTS ? ' is-win' : '') + (idx === YOU ? ' is-you' : '');
+        b.style.setProperty('--h', pct + '%');
+        b.style.setProperty('--i', k);
+        wrap.appendChild(b);
+      });
+      var line = document.createElement('span');
+      line.className = 'rank-clear';
+      line.style.setProperty('--h', clearPct + '%');
+      var tag = document.createElement('span');
+      tag.textContent = 'P';
+      line.appendChild(tag);
+      wrap.appendChild(line);
+      return wrap;
+    }
+    function buildStamp(){
+      var ns = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 120 120');
+      svg.setAttribute('focusable', 'false');
+      var defs = document.createElementNS(ns, 'defs');
+      var path = document.createElementNS(ns, 'path');
+      path.setAttribute('id', 'stamp-arc');
+      path.setAttribute('d', 'M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0');
+      defs.appendChild(path);
+      var text = document.createElementNS(ns, 'text');
+      var tp = document.createElementNS(ns, 'textPath');
+      tp.setAttribute('href', '#stamp-arc');
+      tp.setAttribute('startOffset', '0');
+      tp.textContent = 'SEALED ROUND / 5 LOTS / FIFTH HIGHEST WINS / LIVE /';
+      text.appendChild(tp);
+      var c = document.createElementNS(ns, 'circle');
+      c.setAttribute('cx', '60'); c.setAttribute('cy', '60'); c.setAttribute('r', '25');
+      c.setAttribute('fill', 'none'); c.setAttribute('stroke', 'currentColor'); c.setAttribute('stroke-width', '1.25');
+      var star = document.createElementNS(ns, 'path');
+      star.setAttribute('d', 'M60 44 L65.6 54 L77 55.8 L69 63.8 L70.8 75 L60 69.6 L49.2 75 L51 63.8 L43 55.8 L54.4 54 Z');
+      star.setAttribute('fill', 'none'); star.setAttribute('stroke', 'currentColor'); star.setAttribute('stroke-width', '1.25'); star.setAttribute('stroke-linejoin', 'round');
+      svg.appendChild(defs); svg.appendChild(text); svg.appendChild(c); svg.appendChild(star);
+      return svg;
+    }
     function showResult(){
       var isWinner = won.indexOf(YOU) >= 0;
       var lot = won.indexOf(YOU) + 1;
       var list = won.slice().sort(function(a, b){ return a - b; }).map(function(i){ return '#' + (i + 1); }).join(' ');
       resultEl.textContent = '';
+      var body = document.createElement('div');
+      body.className = 'res-body';
+      resultEl.appendChild(body);
+      body.appendChild(buildChart());
       function add(cls, tag, text){
-        var el = document.createElement(tag); el.className = cls; el.textContent = text; resultEl.appendChild(el); return el;
+        var el = document.createElement(tag); el.className = cls; el.textContent = text; body.appendChild(el); return el;
       }
       add('res-kicker', 'p', 'Clearing price, fifth-highest bid (P)');
       add('res-price', 'p', money(clear));
@@ -956,14 +1059,22 @@
         l2.appendChild(document.createTextNode('Full 1,000 test USD ticket refunded. Your bid stays sealed.'));
       }
       add('res-pool', 'p', 'Pool opens at P / 100,000 = ' + money(clear) + ' / 100,000. Five tickets put 5 × P = ' + money(clear * 5) + ' test USD against ' + POOL_TOKEN.toLocaleString('en-US') + ' PSEAL.');
+      var stamp = document.createElement('div');
+      stamp.className = 'seal-stamp';
+      stamp.setAttribute('aria-hidden', 'true');
+      stamp.appendChild(buildStamp());
+      resultEl.appendChild(stamp);
     }
     function runRound(){
       if(ran) return;
       bids[YOU] = Number(slider.value);
       runBtn.disabled = true;
       placeholder('Encrypting 8 bids');
+      cardsEl.style.setProperty('--scan-h', cardsEl.offsetHeight + 'px');
+      cardsEl.classList.add('is-scanning');
       var finish = function(){ showResult(); runBtn.disabled = false; };
       var go = function(){
+        cardsEl.classList.remove('is-scanning');
         ran = true; compute();
         if(reduce){ paintRun(); finish(); return; }
         var cards = cardsEl.querySelectorAll('.bid');
@@ -986,6 +1097,7 @@
       bids[YOU] = Number(slider.value);
       if(ran || timer){
         if(timer){ clearTimeout(timer); timer = null; }
+        cardsEl.classList.remove('is-scanning');
         ran = false; won = []; clear = 0;
         runBtn.disabled = false;
         render();
@@ -1194,7 +1306,7 @@
     var cwPx = 0, chPx = 0, dpr = 1;
     var pointer = { x: 0, y: 0, on: false, nx: 0, ny: 0 };
     var raf = 0, running = false, lastDraw = 0;
-    var palette = { g1: '', g2: '', g3: '', g4: '' };
+    var palette = { g1: '', g2: '', g3: '', g4: '', node: '' };
 
     function token(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
     function readPalette(){
@@ -1202,6 +1314,7 @@
       palette.g2 = token('--color-glyph-2');
       palette.g3 = token('--color-glyph-3');
       palette.g4 = token('--color-accent-deep');
+      palette.node = token('--color-accent');
     }
     function resize(){
       var rect = hero.getBoundingClientRect();
@@ -1238,6 +1351,42 @@
       var lastFont = '', lastFill = '';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
+      if(!small && W >= 760){
+        var rcx = W * 0.752, rcy = H * 0.5, rb = Math.min(W, H) * 0.43;
+        var rings = [
+          { r: rb * 0.64, ax: 1.08 + Math.sin(t * 0.21) * 0.08, ay: t * 0.22, az: 0.34, col: palette.g4, a: 0.72, sp: 0.42, ph: 0.3 },
+          { r: rb * 0.82, ax: 1.26 + Math.sin(t * 0.17 + 1.2) * 0.09, ay: -t * 0.17 + 0.7, az: -0.44, col: palette.g4, a: 0.52, sp: 0.34, ph: 2.1 },
+          { r: rb * 1.0, ax: 1.02 + Math.sin(t * 0.14 + 2.4) * 0.06, ay: t * 0.12 + 2.1, az: 0.14, col: palette.g3, a: 0.95, sp: 0.28, ph: 4.0 }
+        ];
+        for(var ri = 0; ri < rings.length; ri++){
+          var rg = rings[ri];
+          var cax = Math.cos(rg.ax), sax = Math.sin(rg.ax), cay = Math.cos(rg.ay), say = Math.sin(rg.ay), caz = Math.cos(rg.az), saz = Math.sin(rg.az);
+          ctx.beginPath();
+          for(var k = 0; k <= 96; k++){
+            var ra = (k / 96) * Math.PI * 2;
+            var x0 = Math.cos(ra) * rg.r, z0 = Math.sin(ra) * rg.r;
+            var ry1 = -z0 * sax, rz1 = z0 * cax;
+            var rx2 = x0 * cay + rz1 * say, rz2 = -x0 * say + rz1 * cay;
+            var rx3 = rx2 * caz - ry1 * saz, ry3 = rx2 * saz + ry1 * caz;
+            var rpp = 1 / (1 + rz2 / 2400);
+            var rsx = rcx + rx3 * rpp, rsy = rcy + ry3 * rpp;
+            if(k === 0) ctx.moveTo(rsx, rsy); else ctx.lineTo(rsx, rsy);
+          }
+          ctx.globalAlpha = rg.a; ctx.strokeStyle = rg.col; ctx.lineWidth = 1.2; ctx.stroke();
+          var na = t * rg.sp + rg.ph;
+          var nx0 = Math.cos(na) * rg.r, nz0 = Math.sin(na) * rg.r;
+          var ny1 = -nz0 * sax, nz1 = nz0 * cax;
+          var nx2 = nx0 * cay + nz1 * say, nz2 = -nx0 * say + nz1 * cay;
+          var nx3 = nx2 * caz - ny1 * saz, ny3 = nx2 * saz + ny1 * caz;
+          var npp = 1 / (1 + nz2 / 2400);
+          var nsx = rcx + nx3 * npp, nsy = rcy + ny3 * npp;
+          ctx.globalAlpha = Math.min(1, rg.a * 1.8); ctx.fillStyle = palette.node;
+          ctx.beginPath(); ctx.arc(nsx, nsy, 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = rg.a * 0.9; ctx.strokeStyle = palette.node; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(nsx, nsy, 8, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
       for(var iz = NZ - 1; iz >= 0; iz--){
         var w = iz / (NZ - 1);
         var z0 = 0.62 + w * 1.55;
@@ -1314,6 +1463,237 @@
         if(vis && !reduce) start(); else stop();
       });
       io.observe(hero);
+    }
+  })();
+
+  /* Sealed chamber: 3D gyroscope, perspective grid floor and particles behind the demo band */
+  (function(){
+    var sec = document.getElementById('demo');
+    var canvas = document.getElementById('chamber-canvas');
+    if(!sec || !canvas) return;
+    var ctx = canvas.getContext('2d');
+    if(!ctx) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cw = 0, ch = 0, dpr = 1, raf = 0, running = false, lastDraw = 0, visible = false;
+    var pal = {};
+    function token(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+    function readPalette(){
+      pal.line = token('--color-graphite-line');
+      pal.strong = token('--color-graphite-line-strong');
+      pal.accent = token('--color-accent-2');
+      pal.accentDeep = token('--color-accent');
+      pal.g3 = token('--color-graphite-glyph-3');
+    }
+    function resize(){
+      var rect = sec.getBoundingClientRect();
+      cw = Math.max(1, Math.round(rect.width));
+      ch = Math.max(1, Math.round(rect.height));
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function smooth(a, b, v){
+      var x = Math.max(0, Math.min(1, (v - a) / (b - a)));
+      return x * x * (3 - 2 * x);
+    }
+    function ring(cx, cy, R, ax, ay, az, col, alpha, t, phase, nodeR, nodeCol){
+      var cax = Math.cos(ax), sax = Math.sin(ax), cay = Math.cos(ay), say = Math.sin(ay), caz = Math.cos(az), saz = Math.sin(az);
+      function pt(a){
+        var x0 = Math.cos(a) * R, z0 = Math.sin(a) * R;
+        var y1 = -z0 * sax, z1 = z0 * cax;
+        var x2 = x0 * cay + z1 * say, z2 = -x0 * say + z1 * cay;
+        var x3 = x2 * caz - y1 * saz, y3 = x2 * saz + y1 * caz;
+        var pp = 1 / (1 + z2 / 2400);
+        return [cx + x3 * pp, cy + y3 * pp];
+      }
+      ctx.beginPath();
+      for(var k = 0; k <= 88; k++){
+        var p = pt((k / 88) * Math.PI * 2);
+        if(k === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+      }
+      ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.stroke();
+      var np = pt(t * 0.32 + phase);
+      ctx.globalAlpha = Math.min(1, alpha * 2.1); ctx.fillStyle = nodeCol;
+      ctx.beginPath(); ctx.arc(np[0], np[1], nodeR, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = Math.min(1, alpha * 1.2); ctx.strokeStyle = nodeCol; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(np[0], np[1], nodeR + 5, 0, Math.PI * 2); ctx.stroke();
+    }
+    function draw(ts){
+      var t = ts / 1000;
+      ctx.clearRect(0, 0, cw, ch);
+      var W = cw, H = ch;
+      var small = W < 700;
+      var cx = W * (small ? 0.5 : 0.68), cy = H * 0.58;
+      var base = Math.min(W * 0.92, H * 1.12);
+      var hz = H * 0.72, vx = W * 0.62, spread = Math.max(W, 900) * 0.16;
+      ctx.strokeStyle = pal.line; ctx.lineWidth = 1; ctx.globalAlpha = 0.6;
+      ctx.beginPath();
+      for(var i = -6; i <= 6; i++){
+        ctx.moveTo(vx + i * 12, hz); ctx.lineTo(vx + i * spread, H + 10);
+      }
+      for(var j = 1; j <= 7; j++){
+        var f = j / 7, yy = hz + Math.pow(f, 2.1) * (H - hz + 10);
+        ctx.moveTo(0, yy); ctx.lineTo(W, yy);
+      }
+      ctx.stroke();
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, H * 0.2, W, H * 0.8); ctx.clip();
+      ring(cx, cy, base * 0.25, 1.16 + Math.sin(t * 0.2) * 0.08, t * 0.2, 0.36, pal.accent, 0.42, t, 0.3, 3.2, pal.accent);
+      ring(cx, cy, base * 0.36, 1.3 + Math.sin(t * 0.16 + 1.4) * 0.08, -t * 0.15 + 0.8, -0.44, pal.strong, 0.9, t, 1.8, 2.6, pal.accent);
+      ring(cx, cy, base * 0.48, 1.06 + Math.sin(t * 0.13 + 2.2) * 0.06, t * 0.11 + 2.2, 0.12, pal.g3, 0.85, t, 3.1, 2.4, pal.g3);
+      ctx.fillStyle = pal.accent;
+      for(var k = 0; k < 44; k++){
+        var h1 = Math.abs(Math.sin(k * 127.1 + 3.7) * 43758.5453) % 1;
+        var h2 = Math.abs(Math.sin(k * 311.7 + 1.3) * 24634.6345) % 1;
+        var px = h1 * W;
+        var py = H * 0.24 + ((h2 * H + t * (8 + (k % 5) * 5)) % (H * 0.78));
+        var al = (0.25 + 0.5 * (0.5 + 0.5 * Math.sin(t * 1.1 + k))) * smooth(H * 0.22, H * 0.42, py);
+        ctx.globalAlpha = al * 0.8;
+        ctx.beginPath(); ctx.arc(px, py, (k % 4 === 0) ? 2 : 1.2, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+      ctx.globalAlpha = 1;
+    }
+    function loop(ts){
+      if(!running) return;
+      if(ts - lastDraw >= 33){ lastDraw = ts; draw(ts); }
+      raf = requestAnimationFrame(loop);
+    }
+    function start(){
+      if(reduce){ draw(0); return; }
+      if(running || !visible) return;
+      running = true; lastDraw = 0; raf = requestAnimationFrame(loop);
+    }
+    function stop(){
+      running = false;
+      if(raf) cancelAnimationFrame(raf);
+      raf = 0;
+    }
+    readPalette();
+    resize();
+    if(reduce){
+      draw(0);
+    } else if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        visible = entries[0].isIntersecting;
+        if(visible) start(); else stop();
+      }, { threshold: 0.05 });
+      io.observe(sec);
+    } else {
+      visible = true; start();
+    }
+    window.addEventListener('resize', function(){ resize(); if(reduce) draw(0); });
+    window.addEventListener('studio:mode', function(){ readPalette(); if(reduce) draw(0); });
+  })();
+
+  /* Motion layer: scroll progress, kinetic words, scroll reveals, pointer tilt */
+  (function(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var root = document.documentElement;
+    var EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+    var bar = document.getElementById('scroll-progress');
+    if(bar){
+      var ticking = false;
+      var setP = function(){
+        ticking = false;
+        var max = Math.max(1, root.scrollHeight - window.innerHeight);
+        bar.style.setProperty('--scroll-p', Math.max(0, Math.min(1, window.scrollY / max)).toFixed(4));
+      };
+      window.addEventListener('scroll', function(){
+        if(!ticking){ ticking = true; requestAnimationFrame(setP); }
+      }, { passive: true });
+      window.addEventListener('resize', setP);
+      setP();
+    }
+    if(reduce) return;
+
+    function split(el){
+      if(!el || el.children.length) return null;
+      var words = (el.textContent || '').trim().split(/\s+/);
+      if(words.length < 2) return null;
+      el.textContent = '';
+      var out = [];
+      words.forEach(function(w, i){
+        var s = document.createElement('span');
+        s.className = 'kin-word';
+        s.textContent = w;
+        el.appendChild(s);
+        out.push(s);
+        if(i < words.length - 1) el.appendChild(document.createTextNode(' '));
+      });
+      return out;
+    }
+    function rise(spans, base, step){
+      spans.forEach(function(w, i){
+        w.animate([
+          { opacity: 0, transform: 'translateY(0.55em) rotateX(-64deg)' },
+          { opacity: 1, transform: 'translateY(0) rotateX(0deg)' }
+        ], { duration: 640, delay: base + i * step, easing: EASE, fill: 'backwards' });
+      });
+    }
+    var h1 = document.querySelector('.hero h1');
+    if(h1){
+      var hw = split(h1);
+      if(hw) rise(hw, 80, 46);
+    }
+    var heads = Array.prototype.slice.call(document.querySelectorAll('.section-head h2, .contact h2, .figure-copy h2'));
+    heads.forEach(function(h){
+      var ws = split(h);
+      if(ws) h.__words = ws;
+    });
+    var revealTargets = Array.prototype.slice.call(document.querySelectorAll(
+      '.section-head, .ledger-wrap, .repo-head, .repo-list li, .depth-item, .figure-frame, .plan, .step, .faq details, .demo-controls, .bids, .demo-result, .brief-form, .brief-out, .contact-panel'
+    ));
+    revealTargets.forEach(function(el){ el.__reveal = true; });
+
+    function animateIn(el){
+      if(el.__done) return;
+      el.__done = true;
+      if(el.__words){
+        rise(el.__words, 0, 38);
+        return;
+      }
+      var p = el.parentElement;
+      var idx = 0;
+      if(p){
+        var sibs = Array.prototype.filter.call(p.children, function(c){ return c.__reveal; });
+        idx = Math.max(0, sibs.indexOf(el));
+      }
+      el.animate([
+        { opacity: 0, transform: 'translateY(28px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], { duration: 620, delay: Math.min(idx * 70, 280), easing: EASE, fill: 'backwards' });
+    }
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){ animateIn(en.target); io.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      revealTargets.forEach(function(el){ io.observe(el); });
+      heads.forEach(function(h){ if(h.__words) io.observe(h); });
+    }
+
+    if(fine){
+      var tiltEls = Array.prototype.slice.call(document.querySelectorAll('.proof, .plan, .demo-controls, .brief-out'));
+      tiltEls.forEach(function(el){
+        var max = el.classList.contains('proof') ? 3 : 4.5;
+        el.classList.add('tilt');
+        el.addEventListener('pointermove', function(e){
+          if(e.pointerType === 'touch') return;
+          var r = el.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          el.style.setProperty('--tilt-y', (x * max * 2).toFixed(2) + 'deg');
+          el.style.setProperty('--tilt-x', (-y * max * 2).toFixed(2) + 'deg');
+          el.classList.add('is-tilting');
+        });
+        el.addEventListener('pointerleave', function(){
+          el.classList.remove('is-tilting');
+        });
+      });
     }
   })();
 </script>
