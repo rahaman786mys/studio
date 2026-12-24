@@ -12,9 +12,14 @@
 <meta property="og:url" content="https://rahaman786mys.github.io/studio/">
 <meta property="og:image" content="https://rahaman786mys.github.io/studio/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f2f5f8">
+<meta name="theme-color" id="meta-theme" content="#f2f5f8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/json" href="agent.json" title="Agent card">
+<script>
+  (function(){
+    try { var m = localStorage.getItem('studio-mode'); if(m === 'dark' || m === 'light'){ document.documentElement.setAttribute('data-mode', m); } } catch (e) {}
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -49,9 +54,14 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a class="nav-link" href="#work">Work</a>
+      <a class="nav-link" href="#repos">Repos</a>
       <a class="nav-link" href="#demo">Demo</a>
       <a class="nav-link" href="#offers">Offers</a>
       <a class="nav-link" href="#quote">Quote</a>
+      <button type="button" class="key key--sm theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M10.4 1.9a6.3 6.3 0 1 0 3.7 10.8A5.4 5.4 0 0 1 10.4 1.9Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span id="theme-label">Dark</span>
+      </button>
       <a class="key key--primary key--sm" href="mailto:rhmnac@gmail.com?subject=Project%20inquiry%20-%20AI%20build">Start a project</a>
     </nav>
   </div>
@@ -170,90 +180,187 @@
               <td><div class="build-name">Pentaseal</div><div class="build-stack">Solidity, Zama FHE, Flap, Foundry</div></td>
               <td class="build-what">FHE-sealed token launch on Flap: five lots, ten encrypted bids, one clearing price, real pool launch and LP burned.</td>
               <td class="build-state"><b>BSC testnet, live</b>10 bids sealed, KMS reveal</td>
-              <td class="build-proof"><a href="https://rahaman786mys.github.io/pentaseal-flap/">Live app</a><a href="https://github.com/rahaman786mys/pentaseal-flap">Code</a><a href="https://youtu.be/zmJiNVomBlk">Video</a></td>
+              <td class="build-proof"><a href="https://rahaman786mys.github.io/pentaseal-flap/">Live app</a><a href="https://github.com/rahaman786mys/pentaseal-flap">Repo</a><a href="https://youtu.be/zmJiNVomBlk">Video</a></td>
             </tr>
             <tr>
               <td><div class="build-name">Afterimage</div><div class="build-stack">QNX 8.0, C11, React, QEMU</div></td>
               <td class="build-what">QNX 8.0 observatory that makes missed deadlines visible. Native C engine cross-compiled for QNX, run under QEMU, kernel-traced.</td>
               <td class="build-state"><b>QEMU verified</b>6 C tests, 30 analysis tests, 15 browser tests</td>
-              <td class="build-proof"><a href="https://rahaman786mys.github.io/afterimage/">Live studio</a><a href="https://github.com/rahaman786mys/afterimage">Code</a><a href="https://youtu.be/Wnlt-tMTRLs">2:45 demo</a></td>
+              <td class="build-proof"><a href="https://rahaman786mys.github.io/afterimage/">Live studio</a><a href="https://github.com/rahaman786mys/afterimage">Repo</a><a href="https://youtu.be/Wnlt-tMTRLs">2:45 demo</a></td>
             </tr>
             <tr>
               <td><div class="build-name">Envel</div><div class="build-stack">Zama FHE, Solidity, Next.js, Foundry</div></td>
               <td class="build-what">Confidential sealed-bid allocation on BNB Chain: encrypted bids, one public clearing price, no winner list.</td>
               <td class="build-state"><b>BNB testnet, live</b>34 contract tests</td>
-              <td class="build-proof"><a href="https://rahaman786mys.github.io/envel/">Live app</a><a href="https://github.com/rahaman786mys/envel">Code</a></td>
+              <td class="build-proof"><a href="https://rahaman786mys.github.io/envel/">Live app</a><a href="https://github.com/rahaman786mys/envel">Repo</a></td>
             </tr>
             <tr>
               <td><div class="build-name">Bondra</div><div class="build-stack">Aiken, MeshJS, CIP-113, Cardano</div></td>
               <td class="build-what">Fixed-term, transferable ADA certificates on Cardano with a Settings-gated loan desk. Two live Preprod receipts: open and repay.</td>
               <td class="build-state"><b>Cardano Preprod, live</b>Aiken validators and MeshJS app</td>
-              <td class="build-proof"><a href="https://rahaman786mys.github.io/bondra/">App</a><a href="https://github.com/rahaman786mys/bondra">Code</a><a href="https://rahaman786mys.github.io/bondra/story/">78s film</a></td>
+              <td class="build-proof"><a href="https://rahaman786mys.github.io/bondra/">App</a><a href="https://github.com/rahaman786mys/bondra">Repo</a><a href="https://rahaman786mys.github.io/bondra/story/">78s film</a></td>
             </tr>
             <tr>
               <td><div class="build-name">SplitGuard</div><div class="build-stack">Solidity, Base Sepolia, Foundry</div></td>
               <td class="build-what">Split any Base B20 tokenized stock into a protected leg and a delta leg that recombine to one unit.</td>
               <td class="build-state"><b>Base Sepolia, live</b>39 of 39 tests</td>
-              <td class="build-proof"><a href="https://rahaman786mys.github.io/splitguard/">Dashboard</a><a href="https://github.com/rahaman786mys/splitguard">Code</a></td>
+              <td class="build-proof"><a href="https://rahaman786mys.github.io/splitguard/">Dashboard</a><a href="https://github.com/rahaman786mys/splitguard">Repo</a></td>
             </tr>
             <tr>
               <td><div class="build-name">RelayReserve</div><div class="build-stack">Rust, Solana, pm-AMM, React</div></td>
               <td class="build-what">Release-deadline prediction market: a pledged NO position funds a backup maintainer if the release misses. Real pm-AMM program.</td>
               <td class="build-state"><b>Devnet fork replay</b>Two outcomes recorded</td>
-              <td class="build-proof"><a href="https://rahaman786mys.github.io/relayreserve/">Live replay</a><a href="https://github.com/rahaman786mys/relayreserve">Code</a></td>
+              <td class="build-proof"><a href="https://rahaman786mys.github.io/relayreserve/">Live replay</a><a href="https://github.com/rahaman786mys/relayreserve">Repo</a></td>
             </tr>
             <tr>
               <td><div class="build-name">AutoResolve</div><div class="build-stack">TypeScript, Solana, Pyth, pm-AMM</div></td>
               <td class="build-what">Prediction markets that settle themselves: Pyth-settled crypto markets on PREDICT’s pm-AMM. Solana hackathon submission.</td>
               <td class="build-state"><b>Solana devnet, live</b>Keeper settlement logged</td>
-              <td class="build-proof"><a href="https://rahaman786mys.github.io/autoresolve/">Live app</a><a href="https://github.com/rahaman786mys/autoresolve">Code</a></td>
+              <td class="build-proof"><a href="https://rahaman786mys.github.io/autoresolve/">Live app</a><a href="https://github.com/rahaman786mys/autoresolve">Repo</a></td>
             </tr>
             <tr>
               <td><div class="build-name">PerpLens</div><div class="build-stack">React, TypeScript, Solana RPC</div></td>
               <td class="build-what">Liquidation X-ray and cascade simulator for Solana perps: fragility board, stress tester and liquidation walls.</td>
               <td class="build-state"><b>Live demo</b>Snapshot from live account data</td>
-              <td class="build-proof"><a href="https://rahaman786mys.github.io/perplens/">Live demo</a><a href="https://github.com/rahaman786mys/perplens">Code</a></td>
+              <td class="build-proof"><a href="https://rahaman786mys.github.io/perplens/">Live demo</a><a href="https://github.com/rahaman786mys/perplens">Repo</a></td>
             </tr>
             <tr>
               <td><div class="build-name">AlphaProof</div><div class="build-stack">Solidity, Base Sepolia, Pyth</div></td>
               <td class="build-what">Commit-first alpha protocol on Base: calls committed on-chain before the move, sold hidden, settled by Pyth, bond slashed on silence.</td>
               <td class="build-state"><b>Base Sepolia demo</b>11 contract tests</td>
-              <td class="build-proof"><a href="https://rahaman786mys.github.io/alphaproof/">Demo</a><a href="https://github.com/rahaman786mys/alphaproof">Code</a></td>
+              <td class="build-proof"><a href="https://rahaman786mys.github.io/alphaproof/">Demo</a><a href="https://github.com/rahaman786mys/alphaproof">Repo</a></td>
             </tr>
             <tr>
               <td><div class="build-name">LatchGuard</div><div class="build-stack">Rust, NEAR, ed25519</div></td>
               <td class="build-what">Signature-bound, policy-enforced payments for AI agents on NEAR. Live testnet contract with zero keys, tamper and replay rejects on record.</td>
               <td class="build-state"><b>NEAR testnet, live</b>41 tests, no owner key</td>
-              <td class="build-proof"><a href="https://github.com/rahaman786mys/latchguard">Code</a></td>
+              <td class="build-proof"><a href="https://github.com/rahaman786mys/latchguard">Repo</a></td>
             </tr>
             <tr>
               <td><div class="build-name">Last Call</div><div class="build-stack">Gno, Gno.land</div></td>
               <td class="build-what">GNOT dead-man’s-switch realm on Gno.land: check in while you are around, or the vault settles to your beneficiaries.</td>
               <td class="build-state"><b>Live dashboard</b>8 of 8 realm tests</td>
-              <td class="build-proof"><a href="https://rahaman786mys.github.io/lastcall/">Dashboard</a><a href="https://github.com/rahaman786mys/lastcall">Code</a></td>
+              <td class="build-proof"><a href="https://rahaman786mys.github.io/lastcall/">Dashboard</a><a href="https://github.com/rahaman786mys/lastcall">Repo</a></td>
             </tr>
             <tr>
               <td><div class="build-name">Dark Foundry</div><div class="build-stack">BAND, Codex, DeepSeek</div></td>
               <td class="build-what">Four BAND seats shipped a service across four stages with one human dispatch per stage. 10h58m seat time, $0 model spend.</td>
               <td class="build-state"><b>Four of four stages accepted</b>Room logs and deck in repo</td>
-              <td class="build-proof"><a href="https://youtu.be/GRUjeA28GV0">2:58 film</a><a href="https://github.com/rahaman786mys/dark-foundry-r2">Code</a></td>
+              <td class="build-proof"><a href="https://youtu.be/GRUjeA28GV0">2:58 film</a><a href="https://github.com/rahaman786mys/dark-foundry-r2">Repo</a></td>
             </tr>
             <tr>
               <td><div class="build-name">QNX Loom</div><div class="build-stack">Node.js, QNX 8.0, C</div></td>
               <td class="build-what">Design compiler for QNX 8.0: simulate IPC and priority inheritance, catch deadlocks, generate C skeletons and SLM config.</td>
               <td class="build-state"><b>CLI and codegen</b>Outputs C, SLM and APS lines</td>
-              <td class="build-proof"><a href="https://github.com/rahaman786mys/qnx-loom">Code</a><a href="https://youtu.be/vFeECbKm0n8">2:32 demo</a></td>
+              <td class="build-proof"><a href="https://github.com/rahaman786mys/qnx-loom">Repo</a><a href="https://youtu.be/vFeECbKm0n8">2:32 demo</a></td>
             </tr>
             <tr>
               <td><div class="build-name">QNX Image Audit</div><div class="build-stack">Node.js, QNX ELF, mkifs</div></td>
               <td class="build-what">Static pre-flash audit for QNX 8.0 boot images: mkifs buildfiles, QNX ELF dependencies and the SLM boot graph.</td>
               <td class="build-state"><b>21 tests</b>CI on Node 20, 22 and 24</td>
-              <td class="build-proof"><a href="https://github.com/rahaman786mys/qnx-image-audit">Code</a></td>
+              <td class="build-proof"><a href="https://github.com/rahaman786mys/qnx-image-audit">Repo</a></td>
             </tr>
           </tbody>
         </table>
       </div>
       <p class="under-note">Also in the repos: 10+ independent security reviews with reproducible PoCs, and the tools behind them. <a href="https://github.com/rahaman786mys?tab=repositories">All 23 public repos on GitHub</a>.</p>
+      <div class="repo-head" id="repos">
+        <h3>Repositories and live sites</h3>
+        <p>Every public project repo, with its live site where one exists.</p>
+      </div>
+      <ul class="repo-list">
+        <li>
+          <div class="repo-name">studio</div>
+          <p>This page: live-proof ledger, sealed round, scope scanner and brief builder.</p>
+          <div class="repo-links"><a href="https://github.com/rahaman786mys/studio">Repo</a><a href="https://rahaman786mys.github.io/studio/">Live site</a></div>
+        </li>
+        <li>
+          <div class="repo-name">autoresolve</div>
+          <p>Pyth-settled crypto prediction markets on PREDICT?s pm-AMM, Solana devnet.</p>
+          <div class="repo-links"><a href="https://github.com/rahaman786mys/autoresolve">Repo</a><a href="https://rahaman786mys.github.io/autoresolve/">Live site</a></div>
+        </li>
+        <li>
+          <div class="repo-name">pentaseal-flap</div>
+          <p>FHE-sealed allocation launches on Flap Pool Launch, BSC testnet.</p>
+          <div class="repo-links"><a href="https://github.com/rahaman786mys/pentaseal-flap">Repo</a><a href="https://rahaman786mys.github.io/pentaseal-flap/">Live site</a></div>
+        </li>
+        <li>
+          <div class="repo-name">envel</div>
+          <p>Sealed-bid auctions with Zama FHE on BNB Chain, one public clearing price.</p>
+          <div class="repo-links"><a href="https://github.com/rahaman786mys/envel">Repo</a><a href="https://rahaman786mys.github.io/envel/">Live site</a></div>
+        </li>
+        <li>
+          <div class="repo-name">dark-foundry-r2</div>
+          <p>Four-seat BAND software factory, second run. Room logs, deck and film.</p>
+          <div class="repo-links"><a href="https://github.com/rahaman786mys/dark-foundry-r2">Repo</a><a href="https://youtu.be/GRUjeA28GV0">Film</a></div>
+        </li>
+        <li>
+          <div class="repo-name">dark-foundry</div>
+          <p>First run of the four-seat BAND software factory.</p>
+          <div class="repo-links"><a href="https://github.com/rahaman786mys/dark-foundry">Repo</a><a href="https://youtu.be/vPb0xXTncng">Film</a></div>
+        </li>
+        <li>
+          <div class="repo-name">afterimage</div>
+          <p>QNX 8.0 real-time observatory, QEMU verified and kernel-traced.</p>
+          <div class="repo-links"><a href="https://github.com/rahaman786mys/afterimage">Repo</a><a href="https://rahaman786mys.github.io/afterimage/">Live site</a></div>
+        </li>
+        <li>
+          <div class="repo-name">bondra</div>
+          <p>Fixed-term transferable ADA certificates with a loan desk on Cardano.</p>
+          <div class="repo-links"><a href="https://github.com/rahaman786mys/bondra">Repo</a><a href="https://rahaman786mys.github.io/bondra/">Live site</a></div>
+        </li>
+        <li>
+          <div class="repo-name">splitguard</div>
+          <p>Split a Base B20 tokenized stock into protected and delta legs, 39 tests.</p>
+          <div class="repo-links"><a href="https://github.com/rahaman786mys/splitguard">Repo</a><a href="https://rahaman786mys.github.io/splitguard/">Live site</a></div>
+        </li>
+        <li>
+          <div class="repo-name">alphaproof</div>
+          <p>Commit-first alpha protocol on Base, settled by Pyth, 11 contract tests.</p>
+          <div class="repo-links"><a href="https://github.com/rahaman786mys/alphaproof">Repo</a><a href="https://rahaman786mys.github.io/alphaproof/">Live site</a></div>
+        </li>
+        <li>
+          <div class="repo-name">relayreserve</div>
+          <p>Release-deadline prediction market on Solana that funds a backup maintainer.</p>
+          <div class="repo-links"><a href="https://github.com/rahaman786mys/relayreserve">Repo</a><a href="https://rahaman786mys.github.io/relayreserve/">Live site</a></div>
+        </li>
+        <li>
+          <div class="repo-name">perplens</div>
+          <p>Liquidation X-ray and cascade simulator for Solana perps.</p>
+          <div class="repo-links"><a href="https://github.com/rahaman786mys/perplens">Repo</a><a href="https://rahaman786mys.github.io/perplens/">Live site</a></div>
+        </li>
+        <li>
+          <div class="repo-name">lastcall</div>
+          <p>GNOT dead-man?s-switch realm on Gno.land, 8 of 8 realm tests.</p>
+          <div class="repo-links"><a href="https://github.com/rahaman786mys/lastcall">Repo</a><a href="https://rahaman786mys.github.io/lastcall/">Live site</a></div>
+        </li>
+        <li>
+          <div class="repo-name">latchguard</div>
+          <p>Signature-bound, policy-enforced payments for AI agents on NEAR, 41 tests.</p>
+          <div class="repo-links"><a href="https://github.com/rahaman786mys/latchguard">Repo</a></div>
+        </li>
+        <li>
+          <div class="repo-name">qnx-loom</div>
+          <p>QNX 8.0 design compiler: IPC simulation, deadlock checks, C and SLM codegen.</p>
+          <div class="repo-links"><a href="https://github.com/rahaman786mys/qnx-loom">Repo</a></div>
+        </li>
+        <li>
+          <div class="repo-name">qnx-image-audit</div>
+          <p>Pre-flash audit for QNX 8.0 boot images: mkifs, ELF dependencies, SLM graph.</p>
+          <div class="repo-links"><a href="https://github.com/rahaman786mys/qnx-image-audit">Repo</a></div>
+        </li>
+        <li>
+          <div class="repo-name">computer-paradise</div>
+          <p>The Future of Computing, an earlier static web build.</p>
+          <div class="repo-links"><a href="https://github.com/rahaman786mys/computer-paradise">Repo</a></div>
+        </li>
+        <li>
+          <div class="repo-name">MobileRepairShop</div>
+          <p>Android app for a mobile repair shop, Kotlin.</p>
+          <div class="repo-links"><a href="https://github.com/rahaman786mys/MobileRepairShop">Repo</a></div>
+        </li>
+      </ul>
+      <p class="repo-forks">Forks kept for reference: <a href="https://github.com/rahaman786mys/dreamdex-bot-kit">dreamdex-bot-kit</a> and <a href="https://github.com/rahaman786mys/somnia-dex-cli">somnia-dex-cli</a>.</p>
     </div>
   </section>
 
@@ -551,6 +658,38 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* Theme: light or dark, persisted; follows the OS until the visitor chooses */
+  (function(){
+    var root = document.documentElement;
+    var btn = document.getElementById('theme-toggle');
+    var label = document.getElementById('theme-label');
+    var meta = document.getElementById('meta-theme');
+    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    function current(){
+      if(root.dataset.mode === 'dark' || root.dataset.mode === 'light') return root.dataset.mode;
+      return mq && mq.matches ? 'dark' : 'light';
+    }
+    function sync(){
+      var mode = current();
+      if(label) label.textContent = mode === 'dark' ? 'Light' : 'Dark';
+      if(btn) btn.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      if(meta) meta.setAttribute('content', mode === 'dark' ? '#1b222c' : '#f2f5f8');
+    }
+    function set(mode){
+      root.dataset.mode = mode;
+      try { localStorage.setItem('studio-mode', mode); } catch (e) {}
+      sync();
+      window.dispatchEvent(new Event('studio:mode'));
+    }
+    if(btn) btn.addEventListener('click', function(){ set(current() === 'dark' ? 'light' : 'dark'); });
+    if(mq){
+      var onMq = function(){ if(!root.dataset.mode){ sync(); window.dispatchEvent(new Event('studio:mode')); } };
+      if(mq.addEventListener) mq.addEventListener('change', onMq); else if(mq.addListener) mq.addListener(onMq);
+    }
+    sync();
+  })();
+
   (function(){
     var btn = document.getElementById('copy-email');
     var note = document.getElementById('copy-note');
@@ -1063,6 +1202,10 @@
     readPalette();
     resize();
     if(reduce) draw(0); else start();
+    window.addEventListener('studio:mode', function(){
+      readPalette();
+      if(reduce) draw(0);
+    });
     window.addEventListener('resize', function(){
       resize();
       if(reduce) draw(0);

@@ -18,6 +18,8 @@ Redesigned with **Hallmark** (theme: Cobalt, dealt 2/3, redesign: full) and audi
 - **Playable sealed round** (the single graphite band): in-browser simulation of the Pentaseal top-5, fifth-price uniform auction with 8 bidders and 5 lots.
 - **Scope scanner**: paste a client message or job post; a local keyword matcher picks the offer, the scope and the fixed price, then writes it into the brief.
 - **60-second brief builder**: pick offer and scope, type notes and deadline; the page writes `brief.md`, a fixed quote, a `mailto:` link and a prompt for the client's AI agent.
+- **Repository directory**: all 18 public project repos with a Repo link plus a Live site or Film link where one exists, and the two reference forks.
+- **Dark mode**: every token re-derived for dark (`[data-mode="dark"]` + `prefers-color-scheme` fallback, hue fixed, elevation lighter, shadows off), toggle in the nav persisted to localStorage with a pre-paint script so it never flashes; the ASCII field and Hairline figure re-read the palette.
 - **Agent-readable layer**: [`llms.txt`](llms.txt) and [`agent.json`](agent.json) plus JSON-LD.
 - **Generated ASCII field** on the hero canvas, 8 by 16 cell snapped: raw noise on the left resolves into a clean lattice on the right; pointer lens brightens nearby cells; static single frame under reduced motion, dot-grid fallback without script.
 
