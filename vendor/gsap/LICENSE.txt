@@ -1,0 +1,2 @@
+﻿GSAP 3.15.1 - Copyright GreenSock, Inc. Standard 'no charge' license: https://gsap.com/standard-license
+Vendored files: gsap.min.js, ScrollTrigger.min.js, SplitText.min.js, CustomEase.min.js

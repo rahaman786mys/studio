@@ -74,6 +74,21 @@
     <div class="container">
       <div class="hero-grid">
         <div>
+          <div class="core-stage" aria-hidden="true">
+            <canvas id="core-canvas"></canvas>
+            <div class="core-fallback">
+              <svg viewBox="0 0 360 120" width="360" height="120" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" focusable="false">
+                <ellipse cx="180" cy="60" rx="150" ry="32" transform="rotate(-10 180 60)" opacity=".5"/>
+                <ellipse cx="180" cy="60" rx="122" ry="44" transform="rotate(34 180 60)" opacity=".75"/>
+                <path d="M180 30 L208 46 L208 74 L180 90 L152 74 L152 46 Z"/>
+                <path d="M180 30 L194 60 L180 90 L166 60 Z" fill="currentColor" fill-opacity=".12"/>
+                <path d="M180 30 V12 M152 46 L208 74 M208 46 L152 74" opacity=".45"/>
+                <circle cx="180" cy="30" r="3" fill="currentColor"/>
+                <circle cx="334" cy="44" r="2.5" fill="currentColor"/>
+                <circle cx="42" cy="84" r="2" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
           <h1>Working AI products in days, not decks.</h1>
           <p class="lede">Half-built idea or broken AI app? Shipped tested, fixed price, fixed date.</p>
           <div class="hero-actions">
@@ -565,6 +580,7 @@
               <textarea id="scan-text" rows="2" placeholder="Paste any text. This page picks the offer, the scope and the price."></textarea>
             </label>
             <p class="scan-note" id="scan-note" role="status" aria-live="polite">Paste a message and this page picks the matching offer. Local keyword match, nothing leaves this page.</p>
+            <span class="scan-track" aria-hidden="true"><span class="scan-beam" id="scan-beam"></span></span>
           </fieldset>
           <fieldset class="opt-group">
             <legend>What do you need?</legend>
@@ -627,6 +643,7 @@
         <p>No hourly meter, no surprise scope. Four steps from your first message to a working hand-off.</p>
       </div>
       <div class="steps">
+        <span class="step-fill" aria-hidden="true"></span>
         <div class="step">
           <h3>Send the brief</h3>
           <p>What you have, what is broken or missing, and the date you need it. Email or use the builder above.</p>
@@ -730,6 +747,10 @@
   </div>
 </footer>
 
+<script src="./vendor/gsap/gsap.min.js"></script>
+<script src="./vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="./vendor/gsap/SplitText.min.js"></script>
+<script src="./vendor/gsap/CustomEase.min.js"></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -1064,6 +1085,7 @@
       stamp.setAttribute('aria-hidden', 'true');
       stamp.appendChild(buildStamp());
       resultEl.appendChild(stamp);
+      resultEl.dispatchEvent(new CustomEvent('studio:result'));
     }
     function runRound(){
       if(ran) return;
@@ -1466,235 +1488,297 @@
     }
   })();
 
-  /* Sealed chamber: 3D gyroscope, perspective grid floor and particles behind the demo band */
+  /* Motion layer: GSAP ScrollTrigger reveals, SplitText masks, scan beam, progress rail, tilt */
   (function(){
-    var sec = document.getElementById('demo');
-    var canvas = document.getElementById('chamber-canvas');
-    if(!sec || !canvas) return;
-    var ctx = canvas.getContext('2d');
-    if(!ctx) return;
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var cw = 0, ch = 0, dpr = 1, raf = 0, running = false, lastDraw = 0, visible = false;
-    var pal = {};
-    function token(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
-    function readPalette(){
-      pal.line = token('--color-graphite-line');
-      pal.strong = token('--color-graphite-line-strong');
-      pal.accent = token('--color-accent-2');
-      pal.accentDeep = token('--color-accent');
-      pal.g3 = token('--color-graphite-glyph-3');
-    }
-    function resize(){
-      var rect = sec.getBoundingClientRect();
-      cw = Math.max(1, Math.round(rect.width));
-      ch = Math.max(1, Math.round(rect.height));
-      dpr = Math.min(2, window.devicePixelRatio || 1);
-      canvas.width = Math.round(cw * dpr);
-      canvas.height = Math.round(ch * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function smooth(a, b, v){
-      var x = Math.max(0, Math.min(1, (v - a) / (b - a)));
-      return x * x * (3 - 2 * x);
-    }
-    function ring(cx, cy, R, ax, ay, az, col, alpha, t, phase, nodeR, nodeCol){
-      var cax = Math.cos(ax), sax = Math.sin(ax), cay = Math.cos(ay), say = Math.sin(ay), caz = Math.cos(az), saz = Math.sin(az);
-      function pt(a){
-        var x0 = Math.cos(a) * R, z0 = Math.sin(a) * R;
-        var y1 = -z0 * sax, z1 = z0 * cax;
-        var x2 = x0 * cay + z1 * say, z2 = -x0 * say + z1 * cay;
-        var x3 = x2 * caz - y1 * saz, y3 = x2 * saz + y1 * caz;
-        var pp = 1 / (1 + z2 / 2400);
-        return [cx + x3 * pp, cy + y3 * pp];
-      }
-      ctx.beginPath();
-      for(var k = 0; k <= 88; k++){
-        var p = pt((k / 88) * Math.PI * 2);
-        if(k === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
-      }
-      ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.stroke();
-      var np = pt(t * 0.32 + phase);
-      ctx.globalAlpha = Math.min(1, alpha * 2.1); ctx.fillStyle = nodeCol;
-      ctx.beginPath(); ctx.arc(np[0], np[1], nodeR, 0, Math.PI * 2); ctx.fill();
-      ctx.globalAlpha = Math.min(1, alpha * 1.2); ctx.strokeStyle = nodeCol; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.arc(np[0], np[1], nodeR + 5, 0, Math.PI * 2); ctx.stroke();
-    }
-    function draw(ts){
-      var t = ts / 1000;
-      ctx.clearRect(0, 0, cw, ch);
-      var W = cw, H = ch;
-      var small = W < 700;
-      var cx = W * (small ? 0.5 : 0.68), cy = H * 0.58;
-      var base = Math.min(W * 0.92, H * 1.12);
-      var hz = H * 0.72, vx = W * 0.62, spread = Math.max(W, 900) * 0.16;
-      ctx.strokeStyle = pal.line; ctx.lineWidth = 1; ctx.globalAlpha = 0.6;
-      ctx.beginPath();
-      for(var i = -6; i <= 6; i++){
-        ctx.moveTo(vx + i * 12, hz); ctx.lineTo(vx + i * spread, H + 10);
-      }
-      for(var j = 1; j <= 7; j++){
-        var f = j / 7, yy = hz + Math.pow(f, 2.1) * (H - hz + 10);
-        ctx.moveTo(0, yy); ctx.lineTo(W, yy);
-      }
-      ctx.stroke();
-      ctx.save();
-      ctx.beginPath(); ctx.rect(0, H * 0.2, W, H * 0.8); ctx.clip();
-      ring(cx, cy, base * 0.25, 1.16 + Math.sin(t * 0.2) * 0.08, t * 0.2, 0.36, pal.accent, 0.42, t, 0.3, 3.2, pal.accent);
-      ring(cx, cy, base * 0.36, 1.3 + Math.sin(t * 0.16 + 1.4) * 0.08, -t * 0.15 + 0.8, -0.44, pal.strong, 0.9, t, 1.8, 2.6, pal.accent);
-      ring(cx, cy, base * 0.48, 1.06 + Math.sin(t * 0.13 + 2.2) * 0.06, t * 0.11 + 2.2, 0.12, pal.g3, 0.85, t, 3.1, 2.4, pal.g3);
-      ctx.fillStyle = pal.accent;
-      for(var k = 0; k < 44; k++){
-        var h1 = Math.abs(Math.sin(k * 127.1 + 3.7) * 43758.5453) % 1;
-        var h2 = Math.abs(Math.sin(k * 311.7 + 1.3) * 24634.6345) % 1;
-        var px = h1 * W;
-        var py = H * 0.24 + ((h2 * H + t * (8 + (k % 5) * 5)) % (H * 0.78));
-        var al = (0.25 + 0.5 * (0.5 + 0.5 * Math.sin(t * 1.1 + k))) * smooth(H * 0.22, H * 0.42, py);
-        ctx.globalAlpha = al * 0.8;
-        ctx.beginPath(); ctx.arc(px, py, (k % 4 === 0) ? 2 : 1.2, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.restore();
-      ctx.globalAlpha = 1;
-    }
-    function loop(ts){
-      if(!running) return;
-      if(ts - lastDraw >= 33){ lastDraw = ts; draw(ts); }
-      raf = requestAnimationFrame(loop);
-    }
-    function start(){
-      if(reduce){ draw(0); return; }
-      if(running || !visible) return;
-      running = true; lastDraw = 0; raf = requestAnimationFrame(loop);
-    }
-    function stop(){
-      running = false;
-      if(raf) cancelAnimationFrame(raf);
-      raf = 0;
-    }
-    readPalette();
-    resize();
-    if(reduce){
-      draw(0);
-    } else if('IntersectionObserver' in window){
-      var io = new IntersectionObserver(function(entries){
-        visible = entries[0].isIntersecting;
-        if(visible) start(); else stop();
-      }, { threshold: 0.05 });
-      io.observe(sec);
-    } else {
-      visible = true; start();
-    }
-    window.addEventListener('resize', function(){ resize(); if(reduce) draw(0); });
-    window.addEventListener('studio:mode', function(){ readPalette(); if(reduce) draw(0); });
-  })();
-
-  /* Motion layer: scroll progress, kinetic words, scroll reveals, pointer tilt */
-  (function(){
+    var root = document.documentElement;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    var root = document.documentElement;
-    var EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+    var gsap = window.gsap, ST = window.ScrollTrigger, Split = window.SplitText;
+    var hasGsap = !!(gsap && ST);
     var bar = document.getElementById('scroll-progress');
-    if(bar){
+
+    if(hasGsap){
+      try { gsap.registerPlugin(ST); } catch(e){}
+      if(Split){ try { gsap.registerPlugin(Split); } catch(e){} }
+      if(window.CustomEase){ try { gsap.registerPlugin(window.CustomEase); } catch(e){} }
+      root.classList.add('has-gsap');
+    }
+
+    if(reduce) return;
+
+    if(!hasGsap){
+      /* fallback without GSAP: WAAPI words and reveals, CSS-variable tilt */
+      var EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
       var ticking = false;
       var setP = function(){
         ticking = false;
+        if(!bar) return;
         var max = Math.max(1, root.scrollHeight - window.innerHeight);
         bar.style.setProperty('--scroll-p', Math.max(0, Math.min(1, window.scrollY / max)).toFixed(4));
       };
-      window.addEventListener('scroll', function(){
-        if(!ticking){ ticking = true; requestAnimationFrame(setP); }
-      }, { passive: true });
-      window.addEventListener('resize', setP);
-      setP();
+      if(bar){
+        window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(setP); } }, { passive: true });
+        window.addEventListener('resize', setP);
+        setP();
+      }
+      function split(el){
+        if(!el || el.children.length) return null;
+        var words = (el.textContent || '').trim().split(/\s+/);
+        if(words.length < 2) return null;
+        el.textContent = '';
+        var out = [];
+        words.forEach(function(w, i){
+          var sp = document.createElement('span');
+          sp.className = 'kin-word';
+          sp.textContent = w;
+          el.appendChild(sp);
+          out.push(sp);
+          if(i < words.length - 1) el.appendChild(document.createTextNode(' '));
+        });
+        return out;
+      }
+      function rise(spans, base, step){
+        spans.forEach(function(w, i){
+          w.animate([
+            { opacity: 0, transform: 'translateY(0.55em) rotateX(-64deg)' },
+            { opacity: 1, transform: 'translateY(0) rotateX(0deg)' }
+          ], { duration: 640, delay: base + i * step, easing: EASE, fill: 'backwards' });
+        });
+      }
+      var h1 = document.querySelector('.hero h1');
+      if(h1){ var hw = split(h1); if(hw) rise(hw, 80, 46); }
+      var heads = Array.prototype.slice.call(document.querySelectorAll('.section-head h2, .contact h2, .figure-copy h2'));
+      heads.forEach(function(h){ var ws = split(h); if(ws) h.__words = ws; });
+      var revealTargets = Array.prototype.slice.call(document.querySelectorAll('.section-head, .ledger-wrap, .repo-head, .repo-list li, .depth-item, .figure-frame, .plan, .step, .faq details, .demo-controls, .bids, .demo-result, .brief-form, .brief-out, .contact-panel'));
+      revealTargets.forEach(function(el){ el.__reveal = true; });
+      function animateIn(el){
+        if(el.__done) return;
+        el.__done = true;
+        if(el.__words){ rise(el.__words, 0, 38); return; }
+        var p = el.parentElement, idx = 0;
+        if(p){
+          var sibs = Array.prototype.filter.call(p.children, function(ch){ return ch.__reveal; });
+          idx = Math.max(0, sibs.indexOf(el));
+        }
+        el.animate([
+          { opacity: 0, transform: 'translateY(28px)' },
+          { opacity: 1, transform: 'translateY(0)' }
+        ], { duration: 620, delay: Math.min(idx * 70, 280), easing: EASE, fill: 'backwards' });
+      }
+      if('IntersectionObserver' in window){
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(en){ if(en.isIntersecting){ animateIn(en.target); io.unobserve(en.target); } });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        revealTargets.forEach(function(el){ io.observe(el); });
+        heads.forEach(function(h){ if(h.__words) io.observe(h); });
+      }
+      if(fine){
+        Array.prototype.slice.call(document.querySelectorAll('.proof, .plan, .demo-controls, .brief-out')).forEach(function(el){
+          var max = el.classList.contains('proof') ? 3 : 4.5;
+          el.classList.add('tilt');
+          el.addEventListener('pointermove', function(e){
+            if(e.pointerType === 'touch') return;
+            var r = el.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width - 0.5;
+            var y = (e.clientY - r.top) / r.height - 0.5;
+            el.style.setProperty('--tilt-y', (x * max * 2).toFixed(2) + 'deg');
+            el.style.setProperty('--tilt-x', (-y * max * 2).toFixed(2) + 'deg');
+            el.classList.add('is-tilting');
+          });
+          el.addEventListener('pointerleave', function(){ el.classList.remove('is-tilting'); });
+        });
+      }
+      return;
     }
-    if(reduce) return;
 
-    function split(el){
-      if(!el || el.children.length) return null;
-      var words = (el.textContent || '').trim().split(/\s+/);
-      if(words.length < 2) return null;
-      el.textContent = '';
-      var out = [];
-      words.forEach(function(w, i){
-        var s = document.createElement('span');
-        s.className = 'kin-word';
-        s.textContent = w;
-        el.appendChild(s);
-        out.push(s);
-        if(i < words.length - 1) el.appendChild(document.createTextNode(' '));
-      });
-      return out;
+    /* GSAP path */
+    var EASE_OUT = 'power3.out';
+    if(window.CustomEase){
+      try { EASE_OUT = window.CustomEase.create('studioOut', '0.16, 1, 0.3, 1'); } catch(e){}
     }
-    function rise(spans, base, step){
-      spans.forEach(function(w, i){
-        w.animate([
-          { opacity: 0, transform: 'translateY(0.55em) rotateX(-64deg)' },
-          { opacity: 1, transform: 'translateY(0) rotateX(0deg)' }
-        ], { duration: 640, delay: base + i * step, easing: EASE, fill: 'backwards' });
+    if(bar){
+      ST.create({
+        trigger: document.documentElement,
+        start: 'top top',
+        end: 'bottom bottom',
+        onUpdate: function(self){ bar.style.setProperty('--scroll-p', self.progress.toFixed(4)); }
       });
     }
-    var h1 = document.querySelector('.hero h1');
-    if(h1){
-      var hw = split(h1);
-      if(hw) rise(hw, 80, 46);
-    }
-    var heads = Array.prototype.slice.call(document.querySelectorAll('.section-head h2, .contact h2, .figure-copy h2'));
-    heads.forEach(function(h){
-      var ws = split(h);
-      if(ws) h.__words = ws;
+
+    var mm = gsap.matchMedia();
+    mm.add({
+      motion: '(prefers-reduced-motion: no-preference)',
+      fine: '(hover: hover) and (pointer: fine)',
+      wide: '(min-width: 60.01rem)'
+    }, function(ctx){
+      var c = ctx.conditions;
+      if(!c.motion) return;
+      var cleanups = [];
+      function on(el, ev, fn, opts){
+        el.addEventListener(ev, fn, opts);
+        cleanups.push(function(){ el.removeEventListener(ev, fn, opts); });
+      }
+
+      /* 1. hero headline: word-by-word 3D rise */
+      var h1 = document.querySelector('.hero h1');
+      if(h1 && Split){
+        Split.create(h1, {
+          type: 'words', wordsClass: 'kin-word', autoSplit: true,
+          onSplit: function(self){
+            return gsap.from(self.words, {
+              yPercent: 55, rotationX: -70, autoAlpha: 0, duration: 0.9,
+              ease: EASE_OUT, stagger: 0.05, delay: 0.06
+            });
+          }
+        });
+      } else if(h1){
+        gsap.from(h1, { autoAlpha: 0, y: 26, duration: 0.85, ease: EASE_OUT });
+      }
+
+      /* 2. section headings: masked word reveal */
+      gsap.utils.toArray('.section-head h2, .contact h2, .figure-copy h2').forEach(function(h){
+        if(Split && !h.children.length){
+          Split.create(h, {
+            type: 'words', mask: 'words', wordsClass: 'kin-word', autoSplit: true,
+            onSplit: function(self){
+              return gsap.from(self.words, {
+                yPercent: 115, duration: 0.8, ease: EASE_OUT, stagger: 0.04,
+                scrollTrigger: { trigger: h, start: 'top 86%', once: true }
+              });
+            }
+          });
+        } else {
+          gsap.from(h, {
+            autoAlpha: 0, y: 22, duration: 0.7, ease: EASE_OUT,
+            scrollTrigger: { trigger: h, start: 'top 86%', once: true }
+          });
+        }
+      });
+
+      /* 3. scroll reveals for blocks */
+      var revealEls = gsap.utils.toArray('.section-head, .ledger-wrap, .repo-head, .repo-list li, .depth-item, .figure-frame, .plan, .step, .faq details, .demo-controls, .bids, .demo-result, .brief-form, .brief-out, .contact-panel');
+      if(revealEls.length){
+        gsap.set(revealEls, { y: 28, autoAlpha: 0 });
+        ST.batch(revealEls, {
+          start: 'top 93%',
+          once: true,
+          onEnter: function(batch){
+            gsap.to(batch, {
+              y: 0, autoAlpha: 1, duration: 0.72, ease: EASE_OUT, stagger: 0.07,
+              overwrite: true, clearProps: 'transform,opacity,visibility'
+            });
+          }
+        });
+      }
+
+      /* 4. process rail: scroll-scrubbed fill and active steps */
+      var steps = document.querySelector('.steps');
+      var fill = steps && steps.querySelector('.step-fill');
+      if(steps && fill && c.wide){
+        gsap.fromTo(fill, { scaleX: 0 }, {
+          scaleX: 1, ease: 'none',
+          scrollTrigger: { trigger: steps, start: 'top 76%', end: 'bottom 60%', scrub: 0.5 }
+        });
+        gsap.utils.toArray('.step').forEach(function(step){
+          ST.create({
+            trigger: step, start: 'top 76%', end: 'bottom 60%',
+            toggleClass: { targets: step, className: 'is-active' }
+          });
+        });
+      }
+
+      /* 5. pointer tilt via quickTo (fine pointers only) */
+      if(c.fine){
+        gsap.utils.toArray('.proof, .plan, .demo-controls, .brief-out').forEach(function(el){
+          var max = el.classList.contains('proof') ? 3 : 4.5;
+          gsap.set(el, { transformPerspective: 1100 });
+          var rx = gsap.quickTo(el, 'rotationX', { duration: 0.5, ease: EASE_OUT });
+          var ry = gsap.quickTo(el, 'rotationY', { duration: 0.5, ease: EASE_OUT });
+          var rect = null;
+          function measure(){ rect = el.getBoundingClientRect(); }
+          el.classList.add('tilt');
+          on(el, 'pointerenter', function(e){
+            if(e.pointerType === 'touch') return;
+            measure();
+            el.classList.add('is-tilting');
+          });
+          on(el, 'pointermove', function(e){
+            if(e.pointerType === 'touch') return;
+            if(!rect) measure();
+            var x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) - 0.5;
+            var y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height)) - 0.5;
+            ry(x * max * 2);
+            rx(-y * max * 2);
+          });
+          on(el, 'pointerleave', function(){
+            rect = null;
+            el.classList.remove('is-tilting');
+            rx(0); ry(0);
+          });
+          on(window, 'scroll', function(){ rect = null; }, { passive: true });
+          on(window, 'resize', function(){ rect = null; });
+        });
+      }
+
+      /* 6. scope scanner beam */
+      var scanText = document.getElementById('scan-text');
+      var beam = document.getElementById('scan-beam');
+      var track = beam ? beam.parentElement : null;
+      var note = document.getElementById('scan-note');
+      var scanTl = null;
+      if(scanText && beam && track){
+        on(scanText, 'input', function(){
+          if(scanTl) scanTl.kill();
+          var dist = Math.max(0, track.clientWidth - beam.clientWidth);
+          scanTl = gsap.timeline();
+          scanTl.fromTo(beam, { x: 0, opacity: 0 }, { opacity: 0.95, duration: 0.08, ease: 'power1.out' })
+                .to(beam, { x: dist, duration: 0.5, ease: 'power2.inOut' })
+                .to(beam, { opacity: 0, duration: 0.12 }, '-=0.06');
+          if(note) scanTl.fromTo(note, { autoAlpha: 0.3 }, { autoAlpha: 1, duration: 0.36, ease: 'power1.out' }, 0.04);
+        });
+      }
+
+      /* 7. sealed round settle: bars, result lines, seal stamp */
+      var demoResult = document.getElementById('round-result');
+      var resultRefresh = null;
+      if(demoResult){
+        on(demoResult, 'studio:result', function(){
+          var bars = demoResult.querySelectorAll('.rank-bar');
+          var stamp = demoResult.querySelector('.seal-stamp');
+          var body = demoResult.querySelector('.res-body');
+          var items = body ? Array.prototype.slice.call(body.children) : [];
+          var tl = gsap.timeline();
+          if(bars.length) tl.from(bars, { scaleY: 0, transformOrigin: '50% 100%', duration: 0.62, ease: EASE_OUT, stagger: 0.045 }, 0);
+          if(items.length) tl.from(items, { y: 12, autoAlpha: 0, duration: 0.5, ease: EASE_OUT, stagger: 0.055 }, 0.1);
+          if(stamp) tl.from(stamp, { scale: 1.45, rotation: -20, autoAlpha: 0, duration: 0.58, ease: 'back.out(1.7)' }, 0.22);
+          clearTimeout(resultRefresh);
+          resultRefresh = setTimeout(function(){ ST.refresh(); }, 1100);
+        });
+      }
+
+      /* 8. refresh triggers when live proof and fonts settle */
+      var proofStatus = document.getElementById('proof-status');
+      var proofTimer = null;
+      var mo = null;
+      if(proofStatus && 'MutationObserver' in window){
+        mo = new MutationObserver(function(){
+          clearTimeout(proofTimer);
+          proofTimer = setTimeout(function(){ ST.refresh(); }, 280);
+        });
+        mo.observe(proofStatus, { childList: true, characterData: true, subtree: true });
+      }
+      if(document.fonts && document.fonts.ready){
+        document.fonts.ready.then(function(){ ST.refresh(); });
+      }
+
+      return function(){
+        clearTimeout(resultRefresh);
+        clearTimeout(proofTimer);
+        if(mo) mo.disconnect();
+        if(scanTl) scanTl.kill();
+        cleanups.forEach(function(fn){ fn(); });
+      };
     });
-    var revealTargets = Array.prototype.slice.call(document.querySelectorAll(
-      '.section-head, .ledger-wrap, .repo-head, .repo-list li, .depth-item, .figure-frame, .plan, .step, .faq details, .demo-controls, .bids, .demo-result, .brief-form, .brief-out, .contact-panel'
-    ));
-    revealTargets.forEach(function(el){ el.__reveal = true; });
-
-    function animateIn(el){
-      if(el.__done) return;
-      el.__done = true;
-      if(el.__words){
-        rise(el.__words, 0, 38);
-        return;
-      }
-      var p = el.parentElement;
-      var idx = 0;
-      if(p){
-        var sibs = Array.prototype.filter.call(p.children, function(c){ return c.__reveal; });
-        idx = Math.max(0, sibs.indexOf(el));
-      }
-      el.animate([
-        { opacity: 0, transform: 'translateY(28px)' },
-        { opacity: 1, transform: 'translateY(0)' }
-      ], { duration: 620, delay: Math.min(idx * 70, 280), easing: EASE, fill: 'backwards' });
-    }
-    if('IntersectionObserver' in window){
-      var io = new IntersectionObserver(function(entries){
-        entries.forEach(function(en){
-          if(en.isIntersecting){ animateIn(en.target); io.unobserve(en.target); }
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      revealTargets.forEach(function(el){ io.observe(el); });
-      heads.forEach(function(h){ if(h.__words) io.observe(h); });
-    }
-
-    if(fine){
-      var tiltEls = Array.prototype.slice.call(document.querySelectorAll('.proof, .plan, .demo-controls, .brief-out'));
-      tiltEls.forEach(function(el){
-        var max = el.classList.contains('proof') ? 3 : 4.5;
-        el.classList.add('tilt');
-        el.addEventListener('pointermove', function(e){
-          if(e.pointerType === 'touch') return;
-          var r = el.getBoundingClientRect();
-          var x = (e.clientX - r.left) / r.width - 0.5;
-          var y = (e.clientY - r.top) / r.height - 0.5;
-          el.style.setProperty('--tilt-y', (x * max * 2).toFixed(2) + 'deg');
-          el.style.setProperty('--tilt-x', (-y * max * 2).toFixed(2) + 'deg');
-          el.classList.add('is-tilting');
-        });
-        el.addEventListener('pointerleave', function(){
-          el.classList.remove('is-tilting');
-        });
-      });
-    }
   })();
 </script>
 <script type="module">
@@ -1710,5 +1794,6 @@
     } catch (e) {}
   }
 </script>
+<script type="module" src="./vendor/scenes.js"></script>
 </body>
 </html>
