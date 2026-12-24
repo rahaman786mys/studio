@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rahaman: I build working AI products in days</title>
-<meta name="description" content="Solo build studio in India. AI agents, integrations and rescue for vibe-coded apps. Fixed price, fixed date, working demo. 14 shipped builds; every claim read live from chain and GitHub when the page loads.">
+<title>Rahaman: working AI products in days, not decks</title>
+<meta name="description" content="Solo build studio in India. I fix broken AI-generated apps and build AI agents for a fixed price and date. Live-proof ledger, playable sealed round, 60-second brief builder.">
 <link rel="canonical" href="https://rahaman786mys.github.io/studio/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Rahaman: I build working AI products in days">
+<meta property="og:title" content="Rahaman: working AI products in days, not decks">
 <meta property="og:description" content="AI agents, integrations and rescue for vibe-coded apps. Live-proof ledger, playable sealed-bid demo, 60-second brief builder.">
 <meta property="og:url" content="https://rahaman786mys.github.io/studio/">
 <meta property="og:image" content="https://rahaman786mys.github.io/studio/og.png">
@@ -63,8 +63,8 @@
     <div class="container">
       <div class="hero-grid">
         <div>
-          <h1>I build working AI products in days, not decks.</h1>
-          <p class="lede">Solo builder in India (IST): I turn half-finished ideas and broken AI-generated code into live, tested software you can show a customer or an investor. Fixed price, fixed date, working demo. Two slots open this week.</p>
+          <h1>Working AI products in days, not decks.</h1>
+          <p class="lede">Half-built idea or broken AI app? Shipped tested, fixed price, fixed date.</p>
           <div class="hero-actions">
             <a class="key key--primary" href="#quote">Build a brief in 60 seconds</a>
             <a class="key" href="#demo">Play the sealed round</a>
@@ -80,7 +80,6 @@
             <li data-proof="pentaseal">
               <div>
                 <div class="proof-name">Pentaseal</div>
-                <div class="proof-desc">FHE-sealed launch, BSC testnet</div>
                 <div class="proof-detail" data-v>reading chain</div>
               </div>
               <span class="status" data-s>checking</span>
@@ -88,7 +87,6 @@
             <li data-proof="envel">
               <div>
                 <div class="proof-name">Envel</div>
-                <div class="proof-desc">Sealed-bid launch, BSC testnet</div>
                 <div class="proof-detail" data-v>reading chain</div>
               </div>
               <span class="status" data-s>checking</span>
@@ -96,7 +94,6 @@
             <li data-proof="autoresolve">
               <div>
                 <div class="proof-name">AutoResolve</div>
-                <div class="proof-desc">Pyth-settled markets, Solana devnet</div>
                 <div class="proof-detail" data-v>reading chain</div>
               </div>
               <span class="status" data-s>checking</span>
@@ -104,15 +101,27 @@
             <li data-proof="latchguard">
               <div>
                 <div class="proof-name">LatchGuard</div>
-                <div class="proof-desc">Agent payment guard, NEAR testnet</div>
                 <div class="proof-detail" data-v>reading chain</div>
+              </div>
+              <span class="status" data-s>checking</span>
+            </li>
+            <li data-proof="splitguard">
+              <div>
+                <div class="proof-name">SplitGuard</div>
+                <div class="proof-detail" data-v>reading Base Sepolia</div>
+              </div>
+              <span class="status" data-s>checking</span>
+            </li>
+            <li data-proof="darkfoundry">
+              <div>
+                <div class="proof-name">Dark Foundry</div>
+                <div class="proof-detail" data-v>reading GitHub</div>
               </div>
               <span class="status" data-s>checking</span>
             </li>
             <li data-proof="github">
               <div>
                 <div class="proof-name">GitHub</div>
-                <div class="proof-desc">Public code and demos</div>
                 <div class="proof-detail" data-v>reading GitHub</div>
               </div>
               <span class="status" data-s>checking</span>
@@ -317,7 +326,7 @@
     <div class="container" id="offers">
       <div class="section-head">
         <h2>Three ways to work together</h2>
-        <p>Fixed scope, fixed price, fixed date. You approve the scope before I start, and 50% of the payment is due only when it is delivered.</p>
+        <p>Fixed scope, fixed price, fixed date. You approve the scope before I start, and 50% of the payment is due only when it is delivered. Two slots open this week.</p>
       </div>
 
       <div class="plans">
@@ -380,7 +389,15 @@
       <div class="quote-grid">
         <form id="brief-form" class="brief-form" novalidate>
           <fieldset class="opt-group">
-            <legend>1. What do you need?</legend>
+            <legend>Paste the client message (optional)</legend>
+            <label class="field">
+              <span>Their message, job post or request</span>
+              <textarea id="scan-text" rows="2" placeholder="Paste any text. This page picks the offer, the scope and the price."></textarea>
+            </label>
+            <p class="scan-note" id="scan-note" role="status" aria-live="polite">Paste a message and this page picks the matching offer. Local keyword match, nothing leaves this page.</p>
+          </fieldset>
+          <fieldset class="opt-group">
+            <legend>What do you need?</legend>
             <div class="opt-cards">
               <label class="opt-card">
                 <input type="radio" name="offer" value="audit" checked>
@@ -400,11 +417,11 @@
             </div>
           </fieldset>
           <fieldset class="opt-group">
-            <legend>2. Scope</legend>
+            <legend>Scope</legend>
             <div id="tier-options" class="tiers"></div>
           </fieldset>
           <fieldset class="opt-group">
-            <legend>3. Your side (optional)</legend>
+            <legend>Your side (optional)</legend>
             <label class="field">
               <span>What you have, or what is broken</span>
               <textarea id="brief-notes" rows="2" placeholder="Next.js and Supabase app built with Lovable; login resets on refresh."></textarea>
@@ -441,22 +458,18 @@
       </div>
       <div class="steps">
         <div class="step">
-          <span class="step-n" aria-hidden="true">01</span>
           <h3>Send the brief</h3>
           <p>What you have, what is broken or missing, and the date you need it. Email or use the builder above.</p>
         </div>
         <div class="step">
-          <span class="step-n" aria-hidden="true">02</span>
           <h3>Fixed quote in 24h</h3>
           <p>Scope, price and delivery date in writing. 50% upfront, 50% on delivery. Kickoff within 2 days.</p>
         </div>
         <div class="step">
-          <span class="step-n" aria-hidden="true">03</span>
           <h3>Build in the open</h3>
           <p>You watch daily commits and get a working link from day one. No black box, no weekly status decks.</p>
         </div>
         <div class="step">
-          <span class="step-n" aria-hidden="true">04</span>
           <h3>Hand-off</h3>
           <p>Repo, README, tests, demo video and a walkthrough of what changed. Everything is yours.</p>
         </div>
@@ -581,13 +594,13 @@
           var code = res[0], supply = res[1], blk = res[2];
           if(!code || code === '0x') throw new Error('no code');
           var supplyTokens = BigInt(supply) / (BigInt(10) ** BigInt(18));
-          return 'BSC, launcher live, supply ' + fmt(supplyTokens) + ' PSEAL, block ' + fmt(parseInt(blk, 16));
+          return 'BSC, launcher live, ' + fmt(supplyTokens) + ' PSEAL, block ' + fmt(parseInt(blk, 16));
         });
       },
       envel: function(){
         return rpc(BSC, {method:'eth_getCode', params:['0x9F6be7eEcB55Fe740744A72c190E3721BCF1ca39','latest']}).then(function(code){
           if(!code || code === '0x') throw new Error('no code');
-          return 'BSC, auction contract ' + fmt((code.length - 2) / 2) + ' B deployed';
+          return 'BSC, contract ' + fmt((code.length - 2) / 2) + ' B deployed';
         });
       },
       autoresolve: function(){
@@ -600,12 +613,29 @@
         var q = {method:'query', params:{request_type:'view_account', finality:'final', account_id:'latchguard-v4-ba2dcd.testnet'}};
         return rpc('https://rpc.testnet.fastnear.com', q).catch(function(){ return rpc('https://rpc.testnet.near.org', q); }).then(function(r){
           var near = (Number(BigInt(r.amount) / (BigInt(10) ** BigInt(20))) / 10000).toFixed(2);
-          return 'NEAR testnet, contract account, ' + near + ' NEAR, block ' + fmt(r.block_height);
+          return 'NEAR testnet, ' + near + ' NEAR, block ' + fmt(r.block_height);
+        });
+      },
+      splitguard: function(){
+        return Promise.all([
+          rpc('https://sepolia.base.org', {method:'eth_chainId', params:[]}),
+          rpc('https://sepolia.base.org', {method:'eth_blockNumber', params:[]})
+        ]).then(function(res){
+          var chain = parseInt(res[0], 16);
+          if(chain !== 84532) throw new Error('wrong chain');
+          return 'Base Sepolia, chain 84532, block ' + fmt(parseInt(res[1], 16));
+        });
+      },
+      darkfoundry: function(){
+        return fetch('https://api.github.com/repos/rahaman786mys/dark-foundry-r2').then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(function(j){
+          var d = new Date(j.pushed_at);
+          var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+          return 'GitHub repo live, pushed ' + d.getUTCDate() + ' ' + months[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
         });
       },
       github: function(){
         return fetch('https://api.github.com/users/rahaman786mys').then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(function(j){
-          return 'GitHub, ' + fmt(j.public_repos) + ' public repos live';
+          return fmt(j.public_repos) + ' public repos live';
         });
       }
     };
@@ -632,7 +662,7 @@
           ok++;
           paint(row, 'ok', 'verified', detail);
         }).catch(function(){
-          paint(row, 'err', 'offline', 'live read unavailable right now, proof link is in the ledger below');
+          paint(row, 'err', 'offline', 'live read unavailable, proof link is in the ledger below');
         });
       });
       Promise.all(jobs).then(function(){
@@ -779,11 +809,69 @@
     var tiersEl = document.getElementById('tier-options');
     var notesEl = document.getElementById('brief-notes');
     var deadlineEl = document.getElementById('brief-deadline');
+    var scanEl = document.getElementById('scan-text');
+    var scanNote = document.getElementById('scan-note');
     var mdEl = document.getElementById('brief-md');
     var metaEl = document.getElementById('brief-meta');
     var emailEl = document.getElementById('email-brief');
     var copyBrief = document.getElementById('copy-brief');
     var copyAgent = document.getElementById('copy-agent');
+    var SCAN_EMPTY = 'Paste a message and this page picks the matching offer. Local keyword match, nothing leaves this page.';
+    var RULES = {
+      audit: ['lovable','bolt.new','bolt ','v0','cursor','chatgpt','replit','windsurf','vibe cod','vibe-cod','broken','broke','bug','error','crash','login','sign up','signup','auth','supabase','stripe','checkout','not working','does not work','fails','failing','leak','vulnerab','fix','repair','patch','refund','reset password'],
+      build: ['agent','llm','ai feature','openai','claude','gpt','rag','chatbot','integration','automation','workflow','api','mcp','tool calling','embedding','n8n','zapier','summar','extract','knowledge base','assistant','copilot'],
+      launch: ['demo video','video','readme','launch','landing page','website','pitch','deck','hackathon','trailer','walkthrough','screencast','one-pager','one pager','marketing site']
+    };
+    var TIER_RULES = {
+      audit: [['rescue', ['rescue','production','security','vulnerab','rebuild','stabil','launch ready','launch-ready','hand over','handover']], ['fix', ['fix','repair','patch','bug','error','broken','crash','not working','login','auth','failing']], ['audit', ['audit','review','report','inspect','check','assessment']]],
+      build: [['mvp', ['mvp','from scratch','full product','deploy','database','dashboard','saas','auth']], ['agent', ['agent','workflow','tool calling','rag','assistant','multi-step','memory','mcp','automation']], ['feature', ['feature','integration','api','openai','claude','gpt','llm']]],
+      launch: [['site', ['landing page','website','site','one-pager','one pager']], ['readme', ['readme','docs','documentation','setup','install']], ['video', ['demo video','video','trailer','walkthrough','screencast']]]
+    };
+    function hits(text, words){
+      var out = [];
+      for(var i = 0; i < words.length; i++){ if(text.indexOf(words[i]) >= 0) out.push(words[i].trim()); }
+      return out;
+    }
+    function compact(list){
+      var out = [];
+      list.forEach(function(w){
+        if(out.some(function(o){ return o.indexOf(w) >= 0; })) return;
+        out = out.filter(function(o){ return w.indexOf(o) < 0; });
+        out.push(w);
+      });
+      return out.slice(0, 4);
+    }
+    function scanMessage(raw){
+      var text = (raw || '').toLowerCase();
+      if(!text.trim()) return null;
+      var best = null, bestHits = [];
+      ['audit','build','launch'].forEach(function(k){
+        var h = hits(text, RULES[k]);
+        if(h.length > bestHits.length){ best = k; bestHits = h; }
+      });
+      if(!best) return null;
+      var tierPick = null, tierHits = [];
+      TIER_RULES[best].forEach(function(pair){
+        var h = hits(text, pair[1]);
+        if(h.length > tierHits.length){ tierPick = pair[0]; tierHits = h; }
+      });
+      if(!tierPick) tierPick = OFFERS[best].tiers[0].id;
+      return { offer: best, tier: tierPick, signals: compact(bestHits.concat(tierHits)) };
+    }
+    function applyScan(){
+      if(!scanEl || !scanNote) return;
+      var raw = scanEl.value || '';
+      if(!raw.trim()){ scanNote.textContent = SCAN_EMPTY; return; }
+      var res = scanMessage(raw);
+      if(!res){ scanNote.textContent = 'No clear signals yet. Pick the offer and scope below.'; return; }
+      offer = res.offer; tier = res.tier;
+      var radios = form.querySelectorAll('input[name="offer"]');
+      for(var i = 0; i < radios.length; i++){ radios[i].checked = radios[i].value === offer; }
+      renderTiers();
+      update();
+      var t = current();
+      scanNote.textContent = 'Matched ' + OFFERS[offer].label + ', ' + t.name + ' (' + money(t.price) + ', ' + t.days + '). Signals: ' + res.signals.join(', ') + '.';
+    }
     var offer = 'audit', tier = 'audit', last = { md: '', subject: '', t: null };
     var money = function(n){ return '$' + Number(n).toLocaleString('en-US'); };
 
@@ -814,6 +902,7 @@
       var notes = (notesEl.value || '').trim();
       var dl = (deadlineEl.value || '').trim();
       var subject = 'Project brief: ' + OFFERS[offer].label + ' (' + t.name + ')';
+      var pasted = scanEl ? (scanEl.value || '').replace(/\s+/g, ' ').trim() : '';
       var lines = [
         '# Project brief: ' + OFFERS[offer].label + ' (' + t.name + ')',
         '',
@@ -821,7 +910,10 @@
         'Delivery: ' + t.days + ' from kickoff',
         'Includes: ' + t.sub,
         'Terms: 50% upfront, 50% on delivery. One revision round included.',
-        '',
+        ''
+      ];
+      if(pasted){ lines.push('Client message:', pasted.slice(0, 260) + (pasted.length > 260 ? '?' : ''), ''); }
+      lines.push(
         'What I have, and what is broken:',
         notes || '(add one or two lines here)',
         '',
@@ -829,7 +921,7 @@
         '',
         'Studio: Rahaman, https://rahaman786mys.github.io/studio/',
         'Reply to: rhmnac@gmail.com'
-      ];
+      );
       last.md = lines.join('\n');
       last.subject = subject;
       last.t = t;
@@ -855,16 +947,19 @@
     form.addEventListener('submit', function(e){ e.preventDefault(); });
     notesEl.addEventListener('input', update);
     deadlineEl.addEventListener('input', update);
+    if(scanEl) scanEl.addEventListener('input', applyScan);
     copyBrief.addEventListener('click', function(){ copyText(last.md, copyBrief); });
     copyAgent.addEventListener('click', function(){
       var t = last.t;
       var notes = (notesEl.value || '').trim() || 'TBD';
       var dl = (deadlineEl.value || '').trim() || 'flexible';
+      var pasted = scanEl ? (scanEl.value || '').replace(/\s+/g, ' ').trim() : '';
       var text = [
         'You are helping me hire a solo AI build studio (Rahaman).',
         'Read https://rahaman786mys.github.io/studio/llms.txt and https://rahaman786mys.github.io/studio/agent.json first.',
         'Selected scope: ' + OFFERS[offer].label + ', ' + t.name + ', fixed ' + money(t.price) + ' USD, ' + t.days + '.',
         'My context: ' + notes,
+        pasted ? 'Client message: ' + pasted.slice(0, 260) + (pasted.length > 260 ? '?' : '') : 'Client message: TBD',
         'Deadline: ' + dl,
         'Task: draft a short email from me to rhmnac@gmail.com with what I have, what I need, my deadline and the fixed price I accept. Keep it under 120 words. Do not invent details. Show it to me for approval before sending.'
       ].join('\n');
